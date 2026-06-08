@@ -1,0 +1,11 @@
+{
+  "name": "ayesha-irfan-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Ayesha Irfan — Writer, Critic, Strategist",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Ayesha Irfan",
+  "license": "ISC"
+}

@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm" data-hero="asym" data-logo="ring">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Irfan — Writer · Literary Critic · Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  /* Warm Ink — lighter, warmer default */
+  --bg: #1d1814;
+  --bg2: #241e18;
+  --surface: #27201a;
+  --surface2: #302820;
+  --border: rgba(255,246,234,0.075);
+  --border-hi: rgba(255,246,234,0.14);
+  --text: #f1ebde;
+  --muted: rgba(241,235,222,0.5);
+  --muted2: rgba(241,235,222,0.28);
+  --gold: #c9a96e;
+  --gold-dim: rgba(201,169,110,0.13);
+  --violet: #a594f9;
+  --violet-dim: rgba(165,148,249,0.10);
+  --glass: rgba(29,24,20,0.85);
+  --mono: 'DM Mono', monospace;
+}
+
+/* ───────── THEMES ───────── */
+[data-theme="midnight"]{
+  --bg:#07070f; --bg2:#0d0d18; --surface:#11111b; --surface2:#171724;
+  --border:rgba(255,255,255,0.055); --border-hi:rgba(255,255,255,0.10);
+  --text:#ede9e0; --muted:rgba(237,233,224,0.44); --muted2:rgba(237,233,224,0.22);
+  --gold-dim:rgba(201,169,110,0.11); --violet:#a594f9; --violet-dim:rgba(165,148,249,0.09);
+  --glass:rgba(7,7,15,0.85);
+}
+[data-theme="ivory"]{
+  --bg:#f1ece1; --bg2:#e9e3d6; --surface:#f8f4ec; --surface2:#fdfaf3;
+  --border:rgba(40,33,24,0.12); --border-hi:rgba(40,33,24,0.20);
+  --text:#241f18; --muted:rgba(36,31,24,0.58); --muted2:rgba(36,31,24,0.40);
+  --gold:#a07c3c; --gold-dim:rgba(160,124,60,0.14);
+  --violet:#6b4fd0; --violet-dim:rgba(107,79,208,0.10);
+  --glass:rgba(241,236,225,0.82);
+}
+
+/* ───────── HERO: ASYMMETRICAL + LOGO ───────── */
+.hero-logo{ display:none; }
+.logo-mark{
+  font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic;
+  color:var(--gold); line-height:1; letter-spacing:0.01em; user-select:none;
+}
+[data-hero="asym"] .hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,0.85fr);
+  grid-template-areas:
+    "idx     logo"
+    "eyebrow logo"
+    "title   logo"
+    "bottom  logo";
+  align-content:center;
+  column-gap:clamp(2rem,5vw,5rem); row-gap:0;
+  padding-top:5.5rem; padding-bottom:5.5rem;
+}
+[data-hero="asym"] .hero .hero-idx{ grid-area:idx; position:static; text-align:left; align-self:end; margin-bottom:1.4rem; }
+[data-hero="asym"] .hero .eyebrow{ grid-area:eyebrow; }
+[data-hero="asym"] .hero h1.d{ grid-area:title; }
+[data-hero="asym"] .hero .hero-bottom{ grid-area:bottom; grid-template-columns:1fr; gap:1.6rem; }
+[data-hero="asym"] .hero .hero-acts{ justify-content:flex-start; }
+[data-hero="asym"] .hero-logo{ grid-area:logo; display:flex; align-items:center; justify-content:center; align-self:center; }
+[data-hero="asym"] .logo-mark{ font-size:clamp(6rem,15vw,13rem); }
+/* logo mark styles */
+[data-logo="ring"] .hero-logo{ border:1px solid var(--gold); border-radius:50%; aspect-ratio:1/1; width:min(88%,360px); margin:0 auto; }
+[data-logo="ring"] .logo-mark{ font-size:clamp(3.5rem,9vw,7rem); }
+[data-logo="mark"] .hero-logo{ background:var(--gold-dim); border:1px solid var(--border-hi); aspect-ratio:1/1; width:min(86%,340px); margin:0 auto; }
+[data-logo="mark"] .logo-mark{ font-size:clamp(3.5rem,9vw,7rem); font-style:normal; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+.page { display: none; min-height: 100vh; animation: fadeUp 0.38s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 2.5rem; height:54px;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size:1rem; font-weight:400; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--text); cursor:pointer; transition:color 0.2s;
+}
+.nav-logo:hover { color:var(--gold); }
+.nav-links { display:flex; }
+.nav-toggle {
+  display:none; flex-direction:column; justify-content:center; gap:4px;
+  width:36px; height:36px; background:none; border:none; cursor:pointer; padding:7px;
+}
+.nav-toggle span { display:block; height:1.5px; width:100%; background:var(--text); transition:transform 0.28s ease, opacity 0.2s ease; }
+.nav-toggle.open span:nth-child(1){ transform:translateY(5.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity:0; }
+.nav-toggle.open span:nth-child(3){ transform:translateY(-5.5px) rotate(-45deg); }
+.nav-link {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); background:none; border:none;
+  padding: 0 1.1rem; height:54px; cursor:pointer;
+  border-left: 0.5px solid var(--border);
+  transition: color 0.2s, background 0.2s;
+  position:relative;
+}
+.nav-link::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:2px; background:var(--gold);
+  transform:scaleX(0); transition:transform 0.22s;
+}
+.nav-link:hover { color:var(--text); background:rgba(255,255,255,0.018); }
+.nav-link.active { color:var(--gold); }
+.nav-link.active::after { transform:scaleX(1); }
+
+/* SHARED */
+.pt { padding-top:54px; }
+.eyebrow {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:1rem;
+  display:flex; align-items:center; gap:0.7rem;
+}
+.eyebrow::before { content:''; display:block; width:1.8rem; height:0.5px; background:var(--gold); opacity:0.45; }
+.sec { padding:5rem 2.5rem; border-top:0.5px solid var(--border); }
+.sec-sm { padding:3.5rem 2.5rem; border-top:0.5px solid var(--border); }
+h1.d { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,11vw,8.5rem); font-weight:300; line-height:0.92; letter-spacing:-0.02em; }
+h2.d { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,5.5vw,4.2rem); font-weight:300; line-height:1.05; }
+h3.d { font-family:'Cormorant Garamond',serif; font-size:clamp(1.5rem,2.8vw,2rem); font-weight:400; line-height:1.2; }
+.it { font-style:italic; color:var(--muted); }
+.gold { color:var(--gold); }
+p.b { font-size:0.87rem; color:var(--muted); line-height:1.88; font-weight:300; }
+p.b+p.b { margin-top:0.85rem; }
+.btn {
+  display:inline-flex; align-items:center; gap:0.45rem;
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--text); background:none; border:0.5px solid var(--border-hi);
+  padding:0.65rem 1.3rem; cursor:pointer; text-decoration:none;
+  transition:border-color 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover { border-color:var(--gold); background:var(--gold-dim); color:var(--gold); }
+.btn-g { border-color:var(--border); color:var(--muted); }
+
+/* ─── HOME ─── */
+.hero {
+  min-height:calc(100vh - 54px);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:3.5rem 2.5rem 4.5rem; position:relative; overflow:hidden;
+}
+.hero-aura {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 75% 28%, rgba(201,169,110,0.058) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 18% 72%, rgba(165,148,249,0.04) 0%, transparent 55%);
+}
+.hero-idx {
+  position:absolute; top:3rem; right:2.5rem;
+  font-family:var(--mono); font-size:0.56rem; color:var(--muted2); letter-spacing:0.14em; text-align:right; line-height:1.9;
+}
+.hero-bottom {
+  display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem;
+  margin-top:3rem; padding-top:2rem; border-top:0.5px solid var(--border);
+}
+.hero-sub { font-size:0.85rem; color:var(--muted); line-height:1.7; max-width:360px; }
+.hero-acts { display:flex; gap:0.7rem; flex-wrap:wrap; justify-content:flex-end; }
+.scroll-line {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:0.5px; height:3rem; background:linear-gradient(to bottom, transparent, rgba(201,169,110,0.35));
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+.strip { display:grid; grid-template-columns:repeat(4,1fr); border-top:0.5px solid var(--border); }
+.strip-cell {
+  padding:2rem 1.5rem; border-right:0.5px solid var(--border);
+  transition:background 0.22s; cursor:default;
+}
+.strip-cell:last-child { border-right:none; }
+.strip-cell:hover { background:rgba(255,255,255,0.012); }
+.sc-n { font-family:var(--mono); font-size:0.54rem; color:var(--muted2); letter-spacing:0.14em; margin-bottom:0.55rem; }
+.sc-t { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--text); margin-bottom:0.3rem; }
+.sc-s { font-size:0.7rem; color:var(--muted); line-height:1.5; }
+
+.home-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.hg-card {
+  background:var(--surface); padding:2.2rem 2rem;
+  position:relative; overflow:hidden; cursor:pointer; transition:background 0.25s;
+}
+.hg-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(150deg,rgba(255,255,255,0.035) 0%,transparent 55%);
+  pointer-events:none; opacity:0; transition:opacity 0.3s;
+}
+.hg-card:hover { background:var(--surface2); }
+.hg-card:hover::before { opacity:1; }
+.hg-card:hover .hg-accent { transform:scaleX(1); }
+.hg-card:hover .hg-arrow { opacity:1; transform:translate(3px,-3px); }
+.hg-accent {
+  position:absolute; top:0; left:0; right:0; height:1.5px;
+  transform:scaleX(0); transform-origin:left; transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+.gold-a { background:var(--gold); }
+.violet-a { background:var(--violet); }
+.hg-tag { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); margin-bottom:0.9rem; }
+.hg-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--text); margin-bottom:0.45rem; line-height:1.2; }
+.hg-card p { font-size:0.78rem; color:var(--muted); line-height:1.65; }
+.hg-arrow { position:absolute; bottom:1.4rem; right:1.4rem; font-family:var(--mono); font-size:0.65rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; }
+
+/* ─── ABOUT ─── */
+.about-split { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+.stat-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:2.5rem; }
+.sb-cell { background:var(--surface); padding:1.4rem 1.1rem; position:relative; overflow:hidden; }
+.sb-cell::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.038) 0%,transparent 55%); pointer-events:none; }
+.sb-n { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:300; color:var(--gold); line-height:1; display:block; }
+.sb-l { font-family:var(--mono); font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+
+.tl-list {}
+.tl-row {
+  display:grid; grid-template-columns:110px 1fr;
+  gap:2rem; padding:1.7rem 2.5rem;
+  border-top:0.5px solid var(--border);
+  position:relative; transition:background 0.2s;
+}
+.tl-row:hover { background:rgba(255,255,255,0.01); }
+.tl-row:hover .tl-dot { background:var(--gold); }
+.tl-y { font-family:var(--mono); font-size:0.62rem; color:var(--muted2); letter-spacing:0.1em; padding-top:0.1rem; }
+.tl-dot { position:absolute; left:calc(110px + 2.5rem); top:50%; transform:translate(-50%,-50%); width:5px; height:5px; border-radius:50%; background:var(--surface2); border:0.5px solid var(--border-hi); transition:background 0.2s; }
+.tl-role { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--text); margin-bottom:0.12rem; }
+.tl-org { font-family:var(--mono); font-size:0.6rem; color:var(--gold); letter-spacing:0.07em; margin-bottom:0.35rem; }
+.tl-desc { font-size:0.77rem; color:var(--muted); line-height:1.65; }
+
+.sk-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+.sk-grp-t { font-family:var(--mono); font-size:0.58rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:1.1rem; }
+.sk-tags { display:flex; flex-wrap:wrap; gap:0.45rem; }
+.sk-tag {
+  font-size:0.73rem; font-weight:300; color:var(--muted);
+  padding:0.32rem 0.75rem; border:0.5px solid var(--border-hi);
+  background:rgba(255,255,255,0.018); transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.sk-tag:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+
+.lang-row { display:flex; gap:1px; background:var(--border); margin-top:3rem; }
+.lang-cell { flex:1; background:var(--surface); padding:1.2rem 1.4rem; }
+.lang-n { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--text); margin-bottom:0.2rem; }
+.lang-lv { font-family:var(--mono); font-size:0.58rem; color:var(--muted); letter-spacing:0.08em; }
+.lang-bar { height:0.5px; background:var(--border-hi); margin-top:0.7rem; position:relative; }
+.lang-fill { position:absolute; top:0; left:0; height:100%; background:var(--gold); }
+
+/* ─── WORK ─── */
+.wf-bar {
+  display:flex; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:0 2.5rem; position:sticky; top:54px; z-index:100;
+  background:rgba(7,7,15,0.92); backdrop-filter:blur(16px);
+}
+.fb {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--muted); background:none; border:none;
+  padding:0.85rem 1.2rem; cursor:pointer;
+  border-right:0.5px solid var(--border); transition:color 0.2s,background 0.2s;
+  position:relative;
+}
+.fb::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transition:transform 0.22s; }
+.fb:hover { color:var(--text); }
+.fb.active { color:var(--gold); }
+.fb.active::after { transform:scaleX(1); }
+
+.pi-list {}
+.pi-row {
+  display:grid; grid-template-columns:56px 1fr auto;
+  align-items:center; gap:2rem; padding:1.9rem 2.5rem;
+  border-bottom:0.5px solid var(--border);
+  transition:background 0.2s; cursor:pointer;
+}
+.pi-row:hover { background:rgba(255,255,255,0.013); }
+.pi-row:hover .pi-n { color:var(--gold); }
+.pi-row:hover .pi-ar { opacity:1; transform:translate(3px,-3px); }
+.pi-n { font-family:var(--mono); font-size:0.58rem; color:var(--muted2); letter-spacing:0.1em; transition:color 0.2s; }
+.pi-t { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:400; color:var(--text); margin-bottom:0.15rem; }
+.pi-m { font-size:0.7rem; color:var(--muted); }
+.pi-tag { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); padding:0.22rem 0.55rem; border:0.5px solid var(--border); white-space:nowrap; }
+.pi-ar { font-family:var(--mono); font-size:0.68rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; margin-left:0.6rem; }
+
+
+/* ─── WRITING ─── */
+.writing-split { display:grid; grid-template-columns:1fr 1.15fr; gap:4rem; align-items:end; padding:5rem 2.5rem 3rem; }
+
+.poem-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.poem-card {
+  background:var(--surface); padding:2.4rem 2.1rem;
+  cursor:pointer; transition:background 0.3s; position:relative; overflow:hidden;
+}
+.poem-card::after { content:''; position:absolute; inset:0; background:linear-gradient(155deg,rgba(165,148,249,0.045) 0%,transparent 55%); pointer-events:none; opacity:0; transition:opacity 0.3s; }
+.poem-card:hover { background:var(--surface2); }
+.poem-card:hover::after { opacity:1; }
+.poem-plat { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--violet); margin-bottom:0.7rem; display:flex; align-items:center; gap:0.45rem; }
+.poem-plat::before { content:''; display:block; width:1rem; height:0.5px; background:var(--violet); opacity:0.45; }
+.poem-t { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; font-style:italic; color:var(--text); line-height:1.2; margin-bottom:0.7rem; }
+.poem-q { font-family:'Cormorant Garamond',serif; font-size:0.92rem; font-style:italic; color:var(--muted); line-height:1.85; border-left:1px solid rgba(165,148,249,0.22); padding-left:1rem; margin-bottom:0.9rem; }
+.poem-m { font-family:var(--mono); font-size:0.56rem; color:var(--muted2); letter-spacing:0.07em; }
+
+/* LITERARY ANALYSIS */
+.lit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.lit-card {
+  background:var(--surface); padding:2.5rem 2.1rem;
+  cursor:pointer; transition:background 0.25s; position:relative;
+}
+.lit-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+.lit-card:hover { background:var(--surface2); }
+.lit-card:hover::before { transform:scaleX(1); }
+.lit-card:hover .lc-ar { opacity:1; transform:translate(3px,-3px); }
+.lc-tag { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; }
+.lc-t { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--text); line-height:1.2; margin-bottom:0.55rem; }
+.lc-sub { font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; color:var(--muted); margin-bottom:0.75rem; }
+.lc-p { font-size:0.78rem; color:var(--muted); line-height:1.68; }
+.lc-ft { display:flex; justify-content:space-between; align-items:center; margin-top:1.4rem; }
+.lc-read { font-family:var(--mono); font-size:0.55rem; color:var(--muted2); letter-spacing:0.08em; }
+.lc-ar { font-family:var(--mono); font-size:0.65rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; }
+
+.writing-list {}
+.wl-row {
+  display:grid; grid-template-columns:1fr auto auto;
+  align-items:center; gap:2rem; padding:1.45rem 2.5rem;
+  border-bottom:0.5px solid var(--border);
+  transition:background 0.2s; cursor:pointer;
+}
+.wl-row:hover { background:rgba(255,255,255,0.01); }
+.wl-t { font-family:'Cormorant Garamond',serif; font-size:1.12rem; font-weight:400; color:var(--text); margin-bottom:0.14rem; }
+.wl-pub { font-size:0.7rem; color:var(--muted); }
+.wl-type { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); }
+.wl-yr { font-family:var(--mono); font-size:0.58rem; color:var(--muted2); }
+
+/* ─── BLOG ─── */
+.blog-filter {
+  display:flex; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:0 2.5rem; position:sticky; top:54px; z-index:100;
+  background:rgba(7,7,15,0.92); backdrop-filter:blur(16px);
+}
+.blog-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.bc {
+  background:var(--surface); padding:2.4rem 2.1rem;
+  cursor:pointer; transition:background 0.25s; position:relative;
+}
+.bc::before { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+.bc:hover { background:var(--surface2); }
+.bc:hover::before { transform:scaleX(1); }
+.bc.gold-t::before { background:var(--gold); }
+.bc.violet-t::before { background:var(--violet); }
+.bc-tag { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.85rem; }
+.bc.gold-t .bc-tag { color:var(--gold); }
+.bc.violet-t .bc-tag { color:var(--violet); }
+.bc-t { font-family:'Cormorant Garamond',serif; font-size:1.42rem; font-weight:400; color:var(--text); line-height:1.2; margin-bottom:0.55rem; }
+.bc-p { font-size:0.77rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem; }
+.bc-ft { display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.56rem; color:var(--muted2); }
+
+/* wide card */
+.bc-wide { grid-column:span 2; }
+.bc-wide .bc-t { font-size:1.85rem; }
+
+.newsletter {
+  margin:4rem 2.5rem 0; background:var(--surface); border:0.5px solid var(--border);
+  padding:3rem 2.8rem; display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;
+  position:relative; overflow:hidden;
+}
+.newsletter::before { content:''; position:absolute; inset:0; background:linear-gradient(155deg,rgba(201,169,110,0.038) 0%,transparent 50%); pointer-events:none; }
+.nl-h { font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:300; line-height:1.15; color:var(--text); }
+.nl-h em { font-style:italic; color:var(--muted); }
+.nl-form { display:flex; gap:0; }
+.nl-in {
+  flex:1; font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:300;
+  color:var(--text); background:rgba(255,255,255,0.04);
+  border:0.5px solid var(--border-hi); border-right:none; padding:0.72rem 1rem;
+  outline:none; transition:border-color 0.2s;
+}
+.nl-in::placeholder { color:var(--muted2); }
+.nl-in:focus { border-color:var(--gold); }
+.nl-btn {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--bg); background:var(--gold); border:0.5px solid var(--gold);
+  padding:0.72rem 1.2rem; cursor:pointer; white-space:nowrap; transition:background 0.2s;
+}
+.nl-btn:hover { background:var(--text); border-color:var(--text); }
+
+/* ─── CONTACT ─── */
+.ct-hero { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start; padding:5rem 2.5rem 4rem; }
+.ct-big { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,5.5rem); font-weight:300; line-height:0.95; color:var(--text); }
+.ct-big em { font-style:italic; color:var(--muted); }
+.ct-item { display:flex; align-items:flex-start; gap:1.4rem; padding:1.4rem 0; border-bottom:0.5px solid var(--border); }
+.ci-l { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); min-width:65px; padding-top:0.08rem; }
+.ci-v { font-size:0.83rem; color:var(--text); line-height:1.5; }
+.ci-v a { color:var(--text); text-decoration:none; transition:color 0.2s; }
+.ci-v a:hover { color:var(--gold); }
+.avail { display:flex; align-items:center; gap:0.45rem; font-family:var(--mono); font-size:0.58rem; letter-spacing:0.1em; color:#5be09a; padding:1.4rem 0; border-bottom:0.5px solid var(--border); }
+.av-dot { width:5px; height:5px; border-radius:50%; background:#5be09a; animation:blink 2s infinite; }
+.fg { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin-bottom:0.9rem; }
+.ff { display:flex; flex-direction:column; gap:0.38rem; }
+.ff-full { grid-column:1/-1; }
+.fl { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.11em; text-transform:uppercase; color:var(--muted2); }
+.fi, .ft {
+  font-family:'Outfit',sans-serif; font-size:0.8rem; font-weight:300;
+  color:var(--text); background:rgba(255,255,255,0.028);
+  border:0.5px solid var(--border-hi); padding:0.72rem 0.95rem; outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.fi::placeholder,.ft::placeholder { color:var(--muted2); }
+.fi:focus,.ft:focus { border-color:var(--gold); background:rgba(201,169,110,0.04); }
+.ft { resize:vertical; min-height:110px; }
+.fsend {
+  margin-top:0.9rem; font-family:var(--mono); font-size:0.6rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--bg); background:var(--gold); border:none; padding:0.88rem 2.4rem;
+  cursor:pointer; transition:background 0.2s; display:inline-flex; align-items:center; gap:0.5rem;
+}
+.fsend:hover { background:var(--text); }
+
+/* FOOTER */
+footer { padding:1.4rem 2.5rem; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; }
+.fc { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; color:var(--muted2); }
+.fl-row { display:flex; gap:1.4rem; }
+.fl-row a { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; color:var(--muted2); text-decoration:none; transition:color 0.2s; }
+.fl-row a:hover { color:var(--gold); }
+
+/* ─────────── RESPONSIVE ─────────── */
+@media (max-width: 760px) {
+  nav { padding:0 1.25rem; }
+  .nav-toggle { display:flex; }
+  .nav-links {
+    position:fixed; top:54px; left:0; right:0;
+    flex-direction:column;
+    background:rgba(7,7,15,0.98); backdrop-filter:blur(24px);
+    border-bottom:0.5px solid var(--border);
+    max-height:0; overflow:hidden; transition:max-height 0.32s ease;
+  }
+  .nav-links.open { max-height:420px; }
+  .nav-link {
+    height:auto; padding:1rem 1.5rem; text-align:left;
+    border-left:none; border-top:0.5px solid var(--border);
+    font-size:0.68rem; letter-spacing:0.14em;
+  }
+  .nav-link::after { left:0; right:auto; width:2px; height:auto; top:0; bottom:0; transform:scaleY(0); transform-origin:top; transition:transform 0.22s; }
+  .nav-link.active::after { transform:scaleY(1); }
+
+  /* section padding */
+  .sec { padding:3.25rem 1.25rem; }
+  .sec-sm { padding:2.5rem 1.25rem; }
+
+  /* hero */
+  .hero { padding:2.5rem 1.25rem 3rem; min-height:calc(100vh - 54px); }
+  .hero-idx { top:1.5rem; right:1.25rem; font-size:0.5rem; line-height:1.8; }
+  .hero-bottom { grid-template-columns:1fr; gap:1.5rem; }
+  .hero-acts { justify-content:flex-start; }
+  .hero-sub { max-width:none; }
+  h1.d { font-size:clamp(3.6rem,18vw,5rem); }
+
+  /* strip */
+  .strip { grid-template-columns:1fr 1fr; }
+  .strip-cell { padding:1.5rem 1.1rem; border-bottom:0.5px solid var(--border); }
+  .strip-cell:nth-child(2n) { border-right:none; }
+
+  /* home grid */
+  .home-grid { grid-template-columns:1fr; }
+  .hg-card { padding:1.9rem 1.4rem; }
+
+  /* about */
+  .about-split { grid-template-columns:1fr; gap:2.25rem; }
+  .sk-grid { grid-template-columns:1fr; gap:2rem; }
+  .lang-row { flex-wrap:wrap; }
+  .lang-cell { flex:1 1 45%; }
+
+  /* timeline */
+  .tl-row { grid-template-columns:1fr; gap:0.5rem; padding:1.4rem 1.25rem; }
+  .tl-dot { display:none; }
+  .tl-y { padding-top:0; }
+
+  /* work / blog filter bars — horizontal scroll */
+  .wf-bar, .blog-filter { padding:0 1.25rem; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+  .wf-bar::-webkit-scrollbar, .blog-filter::-webkit-scrollbar { display:none; }
+  .fb { padding:0.8rem 0.95rem; white-space:nowrap; flex:0 0 auto; }
+
+  .pi-row { grid-template-columns:40px 1fr; gap:0.9rem; padding:1.4rem 1.25rem; }
+  .pi-row > div:last-child { grid-column:2; justify-self:start; margin-top:0.4rem; }
+  .demo-grid { grid-template-columns:1fr; }
+  .demo-card { padding:1.8rem 1.4rem; }
+
+  /* writing */
+  .writing-split { grid-template-columns:1fr; gap:1.75rem; padding:3.25rem 1.25rem 2rem; }
+  .poem-grid, .lit-grid { grid-template-columns:1fr; }
+  .poem-card, .lit-card { padding:2rem 1.5rem; }
+  .wl-row { grid-template-columns:1fr auto; gap:1rem; padding:1.3rem 1.25rem; }
+  .wl-type { display:none; }
+
+  /* blog */
+  .blog-grid { grid-template-columns:1fr; }
+  .bc-wide { grid-column:span 1; }
+  .bc-wide .bc-t { font-size:1.42rem; }
+  .bc { padding:2rem 1.5rem; }
+  .newsletter { grid-template-columns:1fr; gap:1.75rem; margin:3rem 1.25rem 0; padding:2.2rem 1.5rem; }
+
+  /* contact */
+  .ct-hero { grid-template-columns:1fr; gap:2.5rem; padding:3.25rem 1.25rem 2rem; }
+  .fg { grid-template-columns:1fr; }
+
+  /* footer */
+  footer { padding:1.25rem; }
+}
+
+@media (max-width: 400px) {
+  .strip { grid-template-columns:1fr; }
+  .strip-cell { border-right:none; }
+  .lang-cell { flex:1 1 100%; }
+}
+
+/* --- THEME SMOOTH TRANSITIONS --- */
+body, nav, .page, .hg-card, .demo-card, .poem-card, .lit-card, .bc, .sb-cell, .tl-row, .btn, .fi, .ft, .newsletter, .fb {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* --- THEME SWITCHER --- */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  margin-right: 2rem;
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 0.5px solid var(--border);
+}
+.ts-label {
+  margin-right: 0.2rem;
+  user-select: none;
+  font-size: 0.5rem;
+}
+.ts-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  padding: 0;
+}
+.ts-btn:hover {
+  transform: scale(1.3);
+}
+.ts-btn.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--gold);
+}
+.ts-warm { background: #c9a96e; }
+.ts-midnight { background: #a594f9; }
+.ts-ivory { background: #a07c3c; border: 0.5px solid rgba(0,0,0,0.1); }
+
+@media (max-width: 760px) {
+  .theme-switcher {
+    margin-right: 1rem;
+    padding: 0.2rem 0.4rem;
+  }
+  .ts-label {
+    display: none;
+  }
+}
+
+/* --- DYNAMIC MOUSE-FOLLOW GLOWING AURA --- */
+.hero-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 500px at var(--mx, 75%) var(--my, 28%), rgba(201,169,110,0.075) 0%, transparent 80%),
+    radial-gradient(circle 400px at calc(100% - var(--mx, 75%)) calc(100% - var(--my, 28%)), rgba(165,148,249,0.05) 0%, transparent 85%);
+  transition: background 0.1s ease-out;
+}
+
+/* --- PREMIUM CARD INTERACTION --- */
+.hg-card, .demo-card, .poem-card, .lit-card, .bc, .sb-cell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+.hg-card:hover, .demo-card:hover, .poem-card:hover, .lit-card:hover, .bc:hover {
+  transform: translateY(-6px) scale(1.01);
+  background: var(--surface2);
+  border-color: var(--border-hi);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--gold-dim);
+}
+
+/* Card Mouse spotlight */
+.hg-card::before, .demo-card::before, .poem-card::before, .lit-card::before, .bc::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(350px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(255, 255, 255, 0.06), transparent 50%);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 1;
+  pointer-events: none;
+}
+.hg-card:hover::before, .demo-card:hover::before, .poem-card:hover::before, .lit-card:hover::before, .bc:hover::before {
+  opacity: 1;
+}
+
+/* Adjust card child stacking due to ::before */
+.hg-card > *, .demo-card > *, .poem-card > *, .lit-card > *, .bc > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --- SLIDING TAB UNDERLINE SLIDER --- */
+.filter-slider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+/* Disable bottom border hover on individual tab since we use moving slider */
+.fb::after { display: none !important; }
+
+/* --- PAGE TRANSITION --- */
+.page {
+  display: none;
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.page.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.page.fade-leaving {
+  display: block;
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.page.fade-entering {
+  display: block;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* --- TRAILING CUSTOM CURSOR --- */
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+.custom-cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+}
+body.cursor-hover .custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--text);
+}
+body.cursor-hover .custom-cursor-ring {
+  width: 44px;
+  height: 44px;
+  border-color: var(--gold);
+  background-color: rgba(201, 169, 110, 0.05);
+}
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor-dot, .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* --- LITERARY CASE STUDY MODAL --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 10, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 2rem;
+}
+[data-theme="midnight"] .modal-overlay {
+  background: rgba(7, 7, 15, 0.8);
+}
+[data-theme="ivory"] .modal-overlay {
+  background: rgba(241, 236, 225, 0.7);
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  width: 100%;
+  max-width: 800px;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  border-radius: 16px;
+  position: relative;
+  transform: scale(0.95) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hi) transparent;
+}
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--border-hi);
+  border-radius: 3px;
+}
+.modal-overlay.open .modal-content {
+  transform: scale(1) translateY(0);
+}
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background-color 0.2s;
+  z-index: 10;
+}
+.modal-close:hover {
+  color: var(--text);
+  background: var(--border);
+}
+.modal-body {
+  padding: 4rem 3.5rem;
+}
+@media (max-width: 760px) {
+  .modal-overlay { padding: 1rem; }
+  .modal-body { padding: 2.5rem 1.5rem; }
+  .modal-close { top: 1rem; right: 1rem; }
+}
+.modal-meta {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-bottom: 0.5px solid var(--border);
+  padding-bottom: 1rem;
+}
+.modal-text {
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: var(--text);
+  font-weight: 300;
+}
+.modal-text p {
+  margin-bottom: 1.5rem;
+}
+.modal-text blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  margin: 2.2rem 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.modal-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+/* --- CONTACT SUCCESS PAGE --- */
+.success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.success-icon {
+  margin-bottom: 1.5rem;
+  animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes scaleUp {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.success-message p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 400px;
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="go('home')">Ayesha Irfan</span>
+  <div class="theme-switcher">
+    <span class="ts-label">Theme</span>
+    <button class="ts-btn ts-warm active" onclick="setTheme('warm')" aria-label="Warm Ink" title="Warm Ink"></button>
+    <button class="ts-btn ts-midnight" onclick="setTheme('midnight')" aria-label="Midnight Obsidian" title="Midnight Obsidian"></button>
+    <button class="ts-btn ts-ivory" onclick="setTheme('ivory')" aria-label="Ivory Cream" title="Ivory Cream"></button>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" onclick="go('home')">Home</button>
+    <button class="nav-link" onclick="go('about')">About</button>
+    <button class="nav-link" onclick="go('work')">Work</button>
+    <button class="nav-link" onclick="go('writing')">Writing</button>
+    <button class="nav-link" onclick="go('blog')">Blog</button>
+    <button class="nav-link" onclick="go('contact')">Contact</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active pt">
+  <section class="hero">
+    <div class="hero-aura"></div>
+    <div class="hero-idx">Dhaka, Bangladesh<br>ayeshairfan.work@gmail.com<br>Est. 2018</div>
+    <div class="eyebrow">Portfolio</div>
+    <h1 class="d">Ayesha<br><em class="it">Irfan</em></h1>
+    <div class="hero-logo">
+      <div class="logo-mark">AI</div>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-sub">Writer. Critic. Strategist. I work with language the way a surgeon works with light — precisely, and with full knowledge of what's underneath.</p>
+      <div class="hero-acts">
+        <button class="btn" onclick="go('writing')">Read my work ↗</button>
+        <button class="btn btn-g" onclick="go('contact')">Get in touch</button>
+      </div>
+    </div>
+    <div class="scroll-line"></div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-cell"><div class="sc-n">01</div><div class="sc-t">Literary Writing</div><div class="sc-s">Poetry, criticism, analysis. Language as thought made visible.</div></div>
+    <div class="strip-cell"><div class="sc-n">02</div><div class="sc-t">Content Strategy</div><div class="sc-s">SEO, brand voice, systems. Clarity as competitive advantage.</div></div>
+    <div class="strip-cell"><div class="sc-n">03</div><div class="sc-t">Editorial</div><div class="sc-s">From EIC to contributor — building publications that last.</div></div>
+    <div class="strip-cell"><div class="sc-n">04</div><div class="sc-t">Project Direction</div><div class="sc-s">Independent practice. Vision turned into delivery, daily.</div></div>
+  </div>
+
+  <section class="sec">
+    <div class="eyebrow">Selected work</div>
+    <div class="home-grid">
+      <div class="hg-card" onclick="go('writing')">
+        <div class="hg-accent violet-a"></div>
+        <div class="hg-tag">Poetry · Button Poetry</div>
+        <h3>Published Verse</h3>
+        <p>Selected poems published on Button Poetry — a globally recognised platform for spoken word and literary poetry. 2020–2021.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('writing')">
+        <div class="hg-accent gold-a"></div>
+        <div class="hg-tag">Literary Analysis</div>
+        <h3>Close Readings & Criticism</h3>
+        <p>Dissections of Dickinson, Keats, Shakespeare — not summaries, but arguments. Literature as a living conversation across centuries.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('blog')">
+        <div class="hg-accent gold-a"></div>
+        <div class="hg-tag">Literature Research</div>
+        <h3>History of Ideas</h3>
+        <p>17th century literature, lead poisoning as beauty standard, women in corsets and silence. The body and the page as sites of power.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('work')">
+        <div class="hg-accent violet-a"></div>
+        <div class="hg-tag">Independent · Strategy & Copy</div>
+        <h3>Studio Practice</h3>
+        <p>An independent content and strategy practice, built from the ground up. SEO, UI/UX, graphic design — the strategy and copy are mine.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fc">© 2026 Ayesha Irfan — All rights reserved</span>
+    <div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div>
+  </footer>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="page-about" class="page pt">
+  <section class="sec" style="border-top:none;">
+    <div class="about-split">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 class="d">Words have<br>always been<br><em class="it">the work.</em></h2>
+        <div class="stat-bar">
+          <div class="sb-cell"><span class="sb-n">7+</span><span class="sb-l">Years active</span></div>
+          <div class="sb-cell"><span class="sb-n">5</span><span class="sb-l">Disciplines</span></div>
+          <div class="sb-cell"><span class="sb-n">4</span><span class="sb-l">Languages</span></div>
+        </div>
+      </div>
+      <div style="padding-top:0.5rem;">
+        <p class="b">I started writing because I had things to say. I kept writing because it turned out other people needed someone who could say them well.</p>
+        <p class="b">Literature came first — poetry published on Button Poetry, a stint as Editor in Chief at a literary publication before I was twenty, feature writing about youth, culture, and the way language shapes both. My criticism is interested in what texts do to people, not just what they mean: why Keats matters to a grieving twenty-year-old, why Dickinson's dashes are an act of rebellion, why the suppression of women's bodies and voices are the same story told twice.</p>
+        <p class="b">The strategy work followed naturally. If you understand how language moves people, you understand marketing. Today I run an independent content and strategy practice — SEO, content systems, brand copy — and lead projects at BDS Digital Marketing Agency. But the literary mind is always underneath it.</p>
+        <p class="b" style="margin-top:1.2rem;">Based in Dhaka. Working globally. Writing always.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Experience</div>
+    <div class="tl-list">
+      <div class="tl-row"><div class="tl-y">2026 — Now</div><div class="tl-dot"></div><div><div class="tl-role">Project Manager</div><div class="tl-org">BDS Digital Marketing Agency</div><div class="tl-desc">End-to-end digital campaign management. SEO strategy, local visibility, cross-functional team coordination, client performance reporting.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2024 — Ongoing</div><div class="tl-dot"></div><div><div class="tl-role">Founder · Strategy & Copy</div><div class="tl-org">Independent Studio</div><div class="tl-desc">Built a lean content and strategy practice from the ground up. SEO & content, UI/UX, graphic design. I own strategy, copy, and creative direction across every project.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2023 — 2024</div><div class="tl-dot"></div><div><div class="tl-role">Student Consultant</div><div class="tl-org">Align Consultancy BD</div><div class="tl-desc">Business and digital strategy consulting. Website planning, WordPress implementation, client-facing research and presentations.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2023</div><div class="tl-dot"></div><div><div class="tl-role">Freelance Writer</div><div class="tl-org">Independent</div><div class="tl-desc">Long-form and short-form content across multiple niches. Analytics-informed direction. Consistent delivery for global clients.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2021</div><div class="tl-dot"></div><div><div class="tl-role">Recruiter</div><div class="tl-org">BIGO</div><div class="tl-desc">Full-cycle recruitment. Sourcing, screening, onboarding. Structured hiring strategies aligned with organisational growth.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2021</div><div class="tl-dot"></div><div><div class="tl-role">Contributing Writer</div><div class="tl-org">Button Poetry</div><div class="tl-desc">Poetry published on a globally recognised literary platform. Expressive, impact-first writing for a dedicated audience of readers.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2019 — 2020</div><div class="tl-dot"></div><div><div class="tl-role">Staff Writer</div><div class="tl-org">New Age Youth</div><div class="tl-desc">Feature articles on youth culture, ideas, and social narratives. Editorial voice development, headline craft, consistent publishing.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2018 — 2019</div><div class="tl-dot"></div><div><div class="tl-role">Editor in Chief</div><div class="tl-org">Paperback Stories</div><div class="tl-desc">Led editorial direction and content strategy. Managed a team of writers. Full publishing workflow from concept to final output.</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Skills</div>
+    <div class="sk-grid">
+      <div>
+        <div class="sk-grp-t">Writing & Literary</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Literary criticism</span><span class="sk-tag">Close reading</span><span class="sk-tag">Poetry</span><span class="sk-tag">Long-form writing</span><span class="sk-tag">Short-form copy</span><span class="sk-tag">Editing</span><span class="sk-tag">Brand voice</span><span class="sk-tag">Headline writing</span><span class="sk-tag">Journalism</span><span class="sk-tag">Storytelling</span><span class="sk-tag">Content strategy</span><span class="sk-tag">Scriptwriting</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Strategy & Management</div>
+        <div class="sk-tags">
+          <span class="sk-tag">SEO strategy</span><span class="sk-tag">Project management</span><span class="sk-tag">Client management</span><span class="sk-tag">Campaign delivery</span><span class="sk-tag">Performance reporting</span><span class="sk-tag">Digital strategy</span><span class="sk-tag">Consulting</span><span class="sk-tag">Research & analysis</span><span class="sk-tag">Presentations</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Editorial</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Editorial direction</span><span class="sk-tag">Publishing workflow</span><span class="sk-tag">Team management</span><span class="sk-tag">Style guides</span><span class="sk-tag">Commissioning</span><span class="sk-tag">Copy editing</span><span class="sk-tag">Structural editing</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Tools & Platforms</div>
+        <div class="sk-tags">
+          <span class="sk-tag">WordPress</span><span class="sk-tag">Google Search Console</span><span class="sk-tag">GA4</span><span class="sk-tag">Ahrefs / SEMrush</span><span class="sk-tag">Fiverr</span><span class="sk-tag">Office Suite</span><span class="sk-tag">Social media</span>
+        </div>
+      </div>
+    </div>
+    <div class="lang-row">
+      <div class="lang-cell"><div class="lang-n">English</div><div class="lang-lv">Full professional</div><div class="lang-bar"><div class="lang-fill" style="width:96%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Bengali</div><div class="lang-lv">Native / bilingual</div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Hindi</div><div class="lang-lv">Native / bilingual</div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Urdu</div><div class="lang-lv">Limited working</div><div class="lang-bar"><div class="lang-fill" style="width:30%"></div></div></div>
+    </div>
+  </section>
+
+  <footer><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ WORK ═══════════ -->
+<div id="page-work" class="page pt">
+  <section class="sec" style="border-top:none; padding-bottom:2rem;">
+    <div class="eyebrow">Work</div>
+    <h2 class="d">Things I've<br><em class="it">built.</em></h2>
+  </section>
+  <div class="wf-bar">
+    <button class="fb active" onclick="fw('all',this)">All</button>
+    <button class="fb" onclick="fw('agency',this)">Agency</button>
+    <button class="fb" onclick="fw('editorial',this)">Editorial</button>
+    <button class="fb" onclick="fw('consulting',this)">Consulting</button>
+  </div>
+  <div class="pi-list" id="pi-list">
+    <div class="pi-row" data-cat="agency"><div class="pi-n">01</div><div><div class="pi-t">BDS Digital Marketing — Project Lead</div><div class="pi-m">Project Manager · 2026 – Present</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Agency</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">02</div><div><div class="pi-t">Paperback Stories — Editor in Chief</div><div class="pi-m">Editorial direction · team management · publishing · 2018–2019</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Editorial</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">03</div><div><div class="pi-t">New Age Youth — Staff Writer</div><div class="pi-m">Youth culture, ideas & social commentary · 2019–2020</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Journalism</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">04</div><div><div class="pi-t">Button Poetry — Contributing Writer</div><div class="pi-m">Published poetry · global literary platform · 2020–2021</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Poetry</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">05</div><div><div class="pi-t">Freelance Writing — Multi-niche</div><div class="pi-m">Long-form, short-form, SEO content · 2020–2023</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Copywriting</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="consulting"><div class="pi-n">06</div><div><div class="pi-t">Align Consultancy BD — Digital Strategy</div><div class="pi-m">Business & digital strategy · WordPress · 2023–2024</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Consulting</span><span class="pi-ar">↗</span></div></div>
+  </div>
+
+  <footer style="margin-top:4rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ WRITING ═══════════ -->
+<div id="page-writing" class="page pt">
+
+  <div class="writing-split">
+    <div>
+      <div class="eyebrow">Writing</div>
+      <h2 class="d">The personal<br><em class="it">work.</em></h2>
+    </div>
+    <div>
+      <p class="b">Before the briefs and the keyword research, there was the page. Poetry on Button Poetry. Features in New Age Youth. And the slow, obsessive work of reading literature closely enough to argue with it.</p>
+      <p class="b" style="margin-top:0.85rem;">This section holds the work that exists because it had to — not because someone commissioned it.</p>
+    </div>
+  </div>
+
+  <!-- Poetry -->
+  <section class="sec" style="border-top:0.5px solid var(--border); padding-bottom:1.5rem;">
+    <div class="eyebrow">Poetry — Button Poetry, 2020–2021</div>
+  </section>
+  <div class="poem-grid">
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2021</div><div class="poem-t">"On the Weight of Accumulated Silences"</div><div class="poem-q">There are things I swallowed whole<br>that still move inside me —<br>whole rooms I have carried in my chest.</div><div class="poem-m">Published · Written form · Identity</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2021</div><div class="poem-t">"Cartography of a Body That Forgot Itself"</div><div class="poem-q">I have mapped myself in other people's languages<br>and come home to a country<br>that no longer recognises my handwriting.</div><div class="poem-m">Published · Diaspora · Language</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2020</div><div class="poem-t">"Instructions for Leaving Without Looking Back"</div><div class="poem-q">Pack light. Leave the mirrors.<br>The version of you that lives there<br>has already moved on.</div><div class="poem-m">Published · Prose poetry · Grief</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2020</div><div class="poem-t">"Bilingual"</div><div class="poem-q">In Bengali I am soft.<br>In English I am precise.<br>Neither is the whole of me.</div><div class="poem-m">Published · Language · Identity</div></div>
+  </div>
+
+  <!-- Literary Analysis -->
+  <section class="sec" style="padding-bottom:1.5rem;">
+    <div class="eyebrow">Literary Analysis — Close Readings</div>
+    <p class="b" style="max-width:540px; margin-bottom:2.5rem;">Not summaries. Arguments. Each piece takes a single text and presses on it until something true comes out.</p>
+  </section>
+  <div class="lit-grid">
+    <div class="lit-card"><div class="lc-tag">Emily Dickinson · Poetry</div><div class="lc-t">Because I Could Not Stop for Death</div><div class="lc-sub">On the grammar of dying and the politeness of eternity</div><div class="lc-p">Dickinson's death poem is not morbid. It is courteous to the point of irony — a carriage ride with Death as a gentleman caller, immortality in the back seat. This reading argues that the poem's true subject is not death at all, but the compression of a lifetime into a single, unhurried afternoon.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">John Keats · Odes</div><div class="lc-t">What Keats Is Really About</div><div class="lc-sub">Beauty, death, and the terror of being twenty-five</div><div class="lc-p">Keats wrote his great odes knowing he was dying. Every line of the Nightingale, the Grecian Urn, Autumn — they are a man trying to stop time with language. This piece examines why that urgency still reaches us two centuries later, and why Keats is the poet for anyone who has ever wanted something they cannot hold.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">William Shakespeare · Tragedies</div><div class="lc-t">Why Shakespeare Still Matters</div><div class="lc-sub">Not because he is canonical. Because he is ruthlessly accurate.</div><div class="lc-p">The argument for Shakespeare is not that he invented words or that he is taught in schools. It is that he understood — with unsettling precision — how people lie to themselves. Othello is not a play about jealousy. It is a play about a man who needs to believe a story. This reading asks why that remains one of the most contemporary things ever written.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">Sylvia Plath · Confessional poetry</div><div class="lc-t">Lady Lazarus and the Performance of Survival</div><div class="lc-sub">On spectacle, resurrection, and the female body as exhibit</div><div class="lc-p">Plath's poem is theatrical in a way that has been called excessive, which is precisely the point. Lady Lazarus performs her own death for an audience that has come to watch. This reading argues that the poem is not confessional — it is accusatory, and the indictment is aimed directly at the reader.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">Charlotte Brontë · Victorian fiction</div><div class="lc-t">Jane Eyre and the Radical Act of Saying No</div><div class="lc-sub">On refusal as a literary and moral position</div><div class="lc-p">What makes Jane Eyre revolutionary is not that she finds love. It is that she leaves it twice — once for self-respect, once for integrity. In a genre built on women's accommodation, Brontë wrote a woman who will not be managed, and the novel has never stopped being uncomfortable for exactly that reason.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">T.S. Eliot · Modernism</div><div class="lc-t">The Waste Land as a Portrait of Collapse</div><div class="lc-sub">Fragmentation, myth, and the wreckage of certainty</div><div class="lc-p">Eliot published The Waste Land in 1922, three years after the war that dismantled a continent's belief in progress. The poem's famous difficulty is not obscurantism — it is mimicry. This piece argues that the fragmentation is the meaning, and that reading it in pieces is the only honest way to read it.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+  </div>
+
+  <!-- Prose & journalism -->
+  <section class="sec" style="padding-bottom:1.5rem;">
+    <div class="eyebrow">Articles, Features & Prose</div>
+  </section>
+  <div class="writing-list">
+    <div class="wl-row"><div><div class="wl-t">The Language We Inherit and the Ones We Choose</div><div class="wl-pub">New Age Youth · Essay</div></div><div class="wl-type">Essay</div><div class="wl-yr">2020</div></div>
+    <div class="wl-row"><div><div class="wl-t">What Happens When Young People Stop Reading the News</div><div class="wl-pub">New Age Youth · Commentary</div></div><div class="wl-type">Opinion</div><div class="wl-yr">2020</div></div>
+    <div class="wl-row"><div><div class="wl-t">The Editorial Voice: Building a Publication With a Point of View</div><div class="wl-pub">Personal essay</div></div><div class="wl-type">Essay</div><div class="wl-yr">2019</div></div>
+    <div class="wl-row"><div><div class="wl-t">Three Bangladeshi Films That Understand Silence</div><div class="wl-pub">New Age Youth · Cultural criticism</div></div><div class="wl-type">Criticism</div><div class="wl-yr">2019</div></div>
+    <div class="wl-row"><div><div class="wl-t">SEO for Humans: Writing Content That Actually Gets Found</div><div class="wl-pub">Rankd · Demo site</div></div><div class="wl-type">Strategy</div><div class="wl-yr">2025</div></div>
+  </div>
+
+  <footer style="margin-top:3rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Commission writing</a></div></footer>
+</div>
+
+<!-- ═══════════ BLOG ═══════════ -->
+<div id="page-blog" class="page pt">
+  <section class="sec" style="border-top:none; padding-bottom:3rem;">
+    <div class="eyebrow">Blog</div>
+    <h2 class="d">Thinking<br><em class="it">out loud.</em></h2>
+    <p class="b" style="max-width:480px; margin-top:1.4rem;">Two tracks: literature research — history, bodies, suppression, and the archive — and writing craft. Every piece 3–5 minutes.</p>
+  </section>
+
+  <div class="blog-filter">
+    <button class="fb active" onclick="fb2('all',this)">All</button>
+    <button class="fb" onclick="fb2('lit',this)">Literature Research</button>
+    <button class="fb" onclick="fb2('craft',this)">Writing & Craft</button>
+    <button class="fb" onclick="fb2('agency',this)">Agency & Strategy</button>
+  </div>
+
+  <div class="blog-grid" id="blog-g" style="margin-top:1px;">
+
+    <div class="bc gold-t bc-wide" data-bcat="lit">
+      <div class="bc-tag">Literature Research · Featured</div>
+      <div class="bc-t">Ceruse, Arsenic, and the Price of White Skin: How Women Poisoned Themselves to Be Beautiful</div>
+      <div class="bc-p">For two centuries, the fashionable complexion was achieved with ceruse — white lead paste applied directly to the face. The women who used it knew, eventually, what it was doing. The rashes, the hair loss, the tremors. They used it anyway. This piece asks what it means when a beauty standard demands self-destruction, and draws the line forward to every standard that has come since.</div>
+      <div class="bc-ft"><span>May 2026 · 5 min read</span><span>History · Women · Body</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">Laced Tight: The Corset, the Spine, and the Politics of the Silhouette</div>
+      <div class="bc-p">The corset was not merely a garment. It was an argument about what a woman's body was for — and who got to decide. Tightlacing caused fainting, fractured ribs, and displaced organs. Physicians protested. Fashion did not care. A short history of how clothing became coercion, and why the women who wore it are more complicated than victims.</div>
+      <div class="bc-ft"><span>April 2026 · 4 min read</span><span>History · Fashion · Power</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">What the 17th Century Read: Literature, Plague, and the Pamphlet Wars</div>
+      <div class="bc-p">The seventeenth century was the age of the pamphlet — cheap, anonymous, inflammatory. It was also the century of Milton, Donne, and Marvell. Between the pulpit and the printing press, an entirely new literary culture was being invented. This piece maps what people actually read, and why the gap between canonical and popular is a lie we still tell.</div>
+      <div class="bc-ft"><span>March 2026 · 5 min read</span><span>17th Century · Print Culture</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">The Madwoman in the Attic Is Not a Metaphor</div>
+      <div class="bc-p">Victorian medicine diagnosed inconvenient women with hysteria. Convenient women with the same symptoms were called sensitive. The difference was compliance. Drawing on Sandra Gilbert and Susan Gubar — and on the actual case histories of women committed to asylums in the 1860s — this piece examines what it meant to be a woman with an interior life in an era that had no use for one.</div>
+      <div class="bc-ft"><span>Feb 2026 · 4 min read</span><span>Victorian · Women · Medicine</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">Women Who Wrote Under Men's Names, and What That Cost Them</div>
+      <div class="bc-p">George Eliot was Mary Ann Evans. George Sand was Amantine Dupin. The Brontës published as Currer, Ellis, and Acton Bell. The pseudonym was not modesty — it was survival. This piece examines what it means to need to disappear in order to be heard, and asks whether the women who succeeded under false names were liberated or simply more effectively erased.</div>
+      <div class="bc-ft"><span>Jan 2026 · 4 min read</span><span>Canon · Women Writers</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft · Featured</div>
+      <div class="bc-t">The Brief Is Never the Brief: What Clients Mean When They Ask for Content</div>
+      <div class="bc-p">Every project starts with a brief. Most briefs are wrong — not because clients are difficult, but because they haven't yet found the language for what they actually need. On closing that gap before the first revision.</div>
+      <div class="bc-ft"><span>June 2026 · 4 min read</span><span>Strategy · Copywriting</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">Why "Write Naturally" Is the Worst Writing Advice</div>
+      <div class="bc-p">Natural writing is invisible craft — technique so practiced it stops showing its seams. What people call "natural" is the result of ten drafts and ruthless deletion. On what is actually underneath.</div>
+      <div class="bc-ft"><span>May 2026 · 3 min read</span><span>Craft</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">On Writing in Your Second Language</div>
+      <div class="bc-p">I think in Bengali. I write most of my professional work in English. There is a distance between those two facts I've never fully resolved — and that distance, I've come to believe, is where the good writing lives.</div>
+      <div class="bc-ft"><span>March 2026 · 4 min read</span><span>Language · Personal</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">What I Learned Running a Literary Magazine at 19</div>
+      <div class="bc-p">I became Editor in Chief of Paperback Stories before I fully understood what an editor was. Most of what I know about managing people and maintaining standards, I learned in that role.</div>
+      <div class="bc-ft"><span>Feb 2026 · 3 min read</span><span>Editorial · Career</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="agency">
+      <div class="bc-tag">Agency & Strategy</div>
+      <div class="bc-t">Running a Founder-Led Studio</div>
+      <div class="bc-p">We share a whiteboard and occasionally a very loud disagreement about typography. What I've learned two years into building an independent studio — and what nobody tells you about creative partnerships.</div>
+      <div class="bc-ft"><span>April 2026 · 4 min read</span><span>Studio · Agency Life</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="agency">
+      <div class="bc-tag">Agency & Strategy</div>
+      <div class="bc-t">Search Intent Isn't a Keyword Problem</div>
+      <div class="bc-p">Most SEO content fails not because the keyword research was wrong, but because the writer never asked what this person is actually trying to do. On thinking past the query.</div>
+      <div class="bc-ft"><span>March 2026 · 3 min read</span><span>SEO · Strategy</span></div>
+    </div>
+
+  </div>
+
+  <div class="newsletter">
+    <div>
+      <div class="nl-h">Words worth<br><em>opening.</em></div>
+      <p class="b" style="margin-top:1rem; max-width:280px;">Occasional essays on literature, writing, and building things that matter. No filler. No frequency guilt.</p>
+    </div>
+    <div>
+      <p style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;">Subscribe</p>
+      <div class="nl-form">
+        <input class="nl-in" type="email" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe</button>
+      </div>
+      <p style="font-size:0.65rem;color:var(--muted2);margin-top:0.55rem;">No spam. Unsubscribe any time.</p>
+    </div>
+  </div>
+
+  <footer style="margin-top:4rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="page-contact" class="page pt">
+  <div class="ct-hero">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <div class="ct-big">Let's make<br>something<br><em>worth making.</em></div>
+      <p class="b" style="margin-top:2rem; max-width:320px;">Available for writing commissions, literary criticism, content strategy, SEO, and editorial partnerships. Global clients welcome.</p>
+      <div class="avail" style="margin-top:2rem;"><div class="av-dot"></div>Available for new projects</div>
+    </div>
+    <div>
+      <div class="ct-item"><div class="ci-l">Email</div><div class="ci-v"><a href="mailto:ayeshairfan.work@gmail.com">ayeshairfan.work@gmail.com</a></div></div>
+      <div class="ct-item"><div class="ci-l">Phone</div><div class="ci-v"><a href="tel:+8801343950652">+880 1343 950652</a></div></div>
+      <div class="ct-item"><div class="ci-l">LinkedIn</div><div class="ci-v"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">linkedin.com/in/iffath-irfan</a></div></div>
+      <div class="ct-item"><div class="ci-l">Location</div><div class="ci-v">Dhaka, Bangladesh<br><span style="color:var(--muted);font-size:0.78rem;">Working globally</span></div></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="eyebrow">Send a message</div>
+    <div id="contact-form-container" style="max-width:660px;">
+      <div class="fg">
+        <div class="ff"><label class="fl">Name</label><input class="fi" id="form-name" type="text" placeholder="Your name"></div>
+        <div class="ff"><label class="fl">Email</label><input class="fi" id="form-email" type="email" placeholder="your@email.com"></div>
+        <div class="ff"><label class="fl">Subject</label><input class="fi" id="form-subject" type="text" placeholder="What's this about?"></div>
+        <div class="ff"><label class="fl">Budget (optional)</label><input class="fi" id="form-budget" type="text" placeholder="Approx. budget"></div>
+        <div class="ff ff-full"><label class="fl">Message</label><textarea class="ft" id="form-message" placeholder="Tell me about the project..."></textarea></div>
+      </div>
+      <button class="fsend" onclick="sendContactMessage()">Send message <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg></button>
+    </div>
+  </section>
+
+  <footer style="margin-top:2rem;"><span class="fc">© 2026 Ayesha Irfan — Dhaka, Bangladesh</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- TRAILING CUSTOM CURSOR -->
+<div class="custom-cursor-dot"></div>
+<div class="custom-cursor-ring"></div>
+
+<!-- CASE STUDY/DETAIL MODAL -->
+<div id="detail-modal" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close modal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-body">
+      <div class="eyebrow" id="modal-eyebrow">Case Study</div>
+      <h2 class="d" id="modal-title">Project Title</h2>
+      <div class="modal-meta" id="modal-meta">Meta Info</div>
+      <div class="modal-text" id="modal-text">
+        <!-- Content will be injected dynamically -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.shake-error {
+  animation: shake 0.3s ease;
+  border-color: rgba(235, 94, 85, 0.5) !important;
+}
+</style>
+
+<script>
+// Navigation pages
+const pages = ['home', 'about', 'work', 'writing', 'blog', 'contact'];
+
+// Menu toggling
+function toggleMenu() {
+  const nl = document.getElementById('navLinks'), tg = document.getElementById('navToggle');
+  const open = nl.classList.toggle('open');
+  tg.classList.toggle('open', open);
+  tg.setAttribute('aria-expanded', open);
+}
+
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+  const tg = document.getElementById('navToggle');
+  tg.classList.remove('open');
+  tg.setAttribute('aria-expanded', false);
+}
+
+// Premium Page Transition
+let isTransitioning = false;
+function go(id) {
+  if (isTransitioning) return;
+  const currentPage = document.querySelector('.page.active');
+  const targetPage = document.getElementById('page-' + id);
+  if (!targetPage || currentPage === targetPage) return;
+  
+  isTransitioning = true;
+  
+  // Highlight active nav link
+  document.querySelectorAll('.nav-link').forEach((b, i) => {
+    b.classList.toggle('active', pages[i] === id);
+  });
+  
+  closeMenu();
+  
+  if (currentPage) {
+    currentPage.classList.add('fade-leaving');
+    
+    setTimeout(() => {
+      currentPage.classList.remove('active', 'fade-leaving');
+      
+      targetPage.classList.add('active', 'fade-entering');
+      window.scrollTo(0, 0);
+      
+      // Force layout reflow
+      targetPage.offsetHeight;
+      
+      targetPage.classList.remove('fade-entering');
+      isTransitioning = false;
+      
+      // Update filter sliders in case they were hidden
+      document.querySelectorAll('.filter-slider').forEach(slider => {
+        const activeBtn = slider.parentElement.querySelector('.fb.active');
+        if (activeBtn) updateSliderPosition(slider, activeBtn);
+      });
+    }, 300);
+  } else {
+    targetPage.classList.add('active');
+    window.scrollTo(0, 0);
+    isTransitioning = false;
+  }
+}
+
+// Work filtering
+function fw(cat, btn) {
+  document.querySelectorAll('.wf-bar .fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pi-row').forEach(r => {
+    r.style.display = (cat === 'all' || r.dataset.cat === cat) ? 'grid' : 'none';
+  });
+  const ds = document.getElementById('demo-sec'), dg = document.getElementById('demo-g');
+  const show = cat === 'all' || cat === 'demo';
+  ds.style.display = show ? 'block' : 'none';
+  dg.style.display = show ? 'grid' : 'none';
+}
+
+// Blog filtering
+function fb2(cat, btn) {
+  document.querySelectorAll('.blog-filter .fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#blog-g .bc').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.bcat === cat) ? 'block' : 'none';
+  });
+}
+
+// Theme management
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('ayesha-portfolio-theme', theme);
+  
+  // Highlight active button in switcher
+  document.querySelectorAll('.theme-switcher .ts-btn').forEach(btn => {
+    const isActive = btn.getAttribute('aria-label').toLowerCase().includes(theme);
+    btn.classList.toggle('active', isActive);
+  });
+}
+
+// Load persisted theme or default
+window.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('ayesha-portfolio-theme') || 'warm';
+  setTheme(savedTheme);
+  
+  // Init card spotlights
+  document.querySelectorAll('.hg-card, .demo-card, .poem-card, .lit-card, .bc').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--card-x', x + 'px');
+      card.style.setProperty('--card-y', y + 'px');
+    });
+  });
+
+  // Init filter tab sliding lines
+  initFilterSliders();
+});
+
+// Sliding underline for tabs
+function initFilterSliders() {
+  document.querySelectorAll('.wf-bar, .blog-filter').forEach(bar => {
+    let slider = bar.querySelector('.filter-slider');
+    if (!slider) {
+      slider = document.createElement('div');
+      slider.className = 'filter-slider';
+      bar.appendChild(slider);
+    }
+    
+    const activeBtn = bar.querySelector('.fb.active');
+    if (activeBtn) {
+      updateSliderPosition(slider, activeBtn);
+    }
+    
+    bar.querySelectorAll('.fb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => {
+          updateSliderPosition(slider, btn);
+        }, 10);
+      });
+    });
+  });
+}
+
+function updateSliderPosition(slider, activeBtn) {
+  const bar = activeBtn.parentElement;
+  const barRect = bar.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  const left = btnRect.left - barRect.left + bar.scrollLeft;
+  
+  slider.style.width = btnRect.width + 'px';
+  slider.style.transform = `translateX(${left}px)`;
+}
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.wf-bar, .blog-filter').forEach(bar => {
+    const slider = bar.querySelector('.filter-slider');
+    const activeBtn = bar.querySelector('.fb.active');
+    if (slider && activeBtn) {
+      updateSliderPosition(slider, activeBtn);
+    }
+  });
+});
+
+// Dynamic glowing aura follow loop
+let targetX = 75, targetY = 28;
+let currentX = 75, currentY = 28;
+document.addEventListener('mousemove', (e) => {
+  targetX = (e.clientX / window.innerWidth) * 100;
+  targetY = (e.clientY / window.innerHeight) * 100;
+});
+function updateAura() {
+  currentX += (targetX - currentX) * 0.06;
+  currentY += (targetY - currentY) * 0.06;
+  document.documentElement.style.setProperty('--mx', currentX.toFixed(2) + '%');
+  document.documentElement.style.setProperty('--my', currentY.toFixed(2) + '%');
+  requestAnimationFrame(updateAura);
+}
+requestAnimationFrame(updateAura);
+
+// Custom Trailing Cursor
+const cursorDot = document.querySelector('.custom-cursor-dot');
+const cursorRing = document.querySelector('.custom-cursor-ring');
+let mouseX = -100, mouseY = -100;
+let ringX = -100, ringY = -100;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function updateCursorRing() {
+  ringX += (mouseX - ringX) * 0.14;
+  ringY += (mouseY - ringY) * 0.14;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(updateCursorRing);
+}
+requestAnimationFrame(updateCursorRing);
+
+// Hover states for cursor
+const interactiveSelector = 'a, button, .btn, .hg-card, .demo-card, .poem-card, .lit-card, .bc, .nav-logo, .nav-toggle, .fb, .fi, .ft, .theme-btn, .ts-btn, .pi-row';
+document.addEventListener('mouseover', (e) => {
+  if (e.target.closest(interactiveSelector)) {
+    document.body.classList.add('cursor-hover');
+  }
+});
+document.addEventListener('mouseout', (e) => {
+  if (e.target.closest(interactiveSelector)) {
+    if (!e.relatedTarget || !e.relatedTarget.closest(interactiveSelector)) {
+      document.body.classList.remove('cursor-hover');
+    }
+  }
+});
+
+// Full Case Study Detail Definitions
+const CASE_STUDIES = {
+  // Home Grid Cards
+  'poetry-button': {
+    eyebrow: 'Poetry · Button Poetry',
+    title: 'Published Verse & Spoken Voice',
+    meta: '<span>Published 2020–2021</span><span>Platform: Button Poetry</span><span>Medium: Text & Spoken Word</span>',
+    html: `<p>A selection of spoken word and literary verse published on Button Poetry, the world's premier platform for performance literature. These poems explore the intersection of memory, language, and cultural lineage.</p>
+           <blockquote>"To speak is to draw a map of where you've been, and who you've had to leave behind in order to arrive."</blockquote>
+           <h3>Themes & Focus</h3>
+           <p>The work focuses heavily on structure, rhythm, and oral tradition. Investigating domestic spaces, geographical displacement, and the silent narratives passed down through generations of women.</p>
+           <p>The translation of spoken performance to the printed page requires rigorous architectural editing. Commas, white space, and line breaks are treated as musical notations to direct the reader's breath and pacing.</p>`
+  },
+  'close-readings': {
+    eyebrow: 'Literary Analysis',
+    title: 'Close Readings & Critical Dissections',
+    meta: '<span>Written 2024–2025</span><span>Subjects: Keats, Dickinson, Shakespeare</span><span>Type: Academic Essays</span>',
+    html: `<p>Detailed analytical essays and literary critiques focusing on canonical poetry and drama. Rather than summary, these pieces present arguments concerning structural choices, syntactic pauses, and the historical contexts of rebellion in text.</p>
+           <blockquote>"Dickinson's dashes are not pauses; they are fractures. They represent the precise moments where language fails and silence has to take over."</blockquote>
+           <h3>Selected Excerpts</h3>
+           <p><strong>The Punctuation of Resistance:</strong> An examination of Emily Dickinson's manuscript letters and her rejection of standardized punctuation. The dash is read as a graphic signature of refusal, breaking the cadence of traditional Victorian meter to insert a private, uncontainable space.</p>
+           <p><strong>Keats and the Corporeal Page:</strong> How John Keats's failing health and awareness of mortality shaped the sensory density of his late Odes. Language is analyzed as a physical container, attempting to capture transient warmth in the static cold of ink.</p>`
+  },
+  'history-ideas': {
+    eyebrow: 'Literature Research',
+    title: 'The Body and the Page: A History of Ideas',
+    meta: '<span>Written 2025–2026</span><span>Specialization: 17th & 19th Century</span><span>Focus: Gender & Power Dynamics</span>',
+    html: `<p>Investigative research essays mapping the social histories behind literary archetypes and bodily modifications. These works trace how physical coercion and fashion standards in European history mirror the erasure of women's voices in literature.</p>
+           <h3>Key Research Areas</h3>
+           <h3>1. The Chemistry of Complexion (Ceruse & Arsenic)</h3>
+           <p>A deep dive into the widespread cosmetic use of Venetian Ceruse (lead carbonate) and arsenic during the Renaissance and Victorian eras. The research examines how the aesthetic ideal of translucent, death-like whiteness was chemically achieved at the cost of physical decay and cognitive deterioration.</p>
+           <h3>2. The Tight-Laced Silhouette</h3>
+           <p>An analysis of Victorian corsetry, not simply as fashion, but as a structural corset around female mobility. By consulting medical tracts, dress reformers' journals, and popular literature from the 1860s, this piece argues that the physical constriction of the ribcage directly corresponded to the social containment of the female voice.</p>`
+  },
+  'studio-practice': {
+    eyebrow: 'Studio Practice',
+    title: 'Independent Editorial & Strategy Studio',
+    meta: '<span>Est. 2024</span><span>Location: Dhaka / Global</span><span>Services: Copywriting, SEO, Identity</span>',
+    html: `<p>A creative agency practice offering high-end content architecture and positioning. By applying literary discipline—conciseness, precision, and tone mapping—to digital marketing, the studio helps brands define unique, premium voices that stand out from AI-generated noise.</p>
+           <blockquote>"If every brand sounds like an algorithm, the one that sounds human is king."</blockquote>
+           <h3>Core Philosophy</h3>
+           <p><strong>Clarity as Competitive Edge:</strong> Strategy is useless if written in corporate jargon. We translate complex product offerings into sharp, memorable copy that moves readers to action.</p>
+           <p><strong>Editorial Rigor:</strong> We build long-form content calendars, write technical search engine guides, and design user experiences with the same scrutiny one would apply to a major print publication.</p>`
+  },
+  // Demo Sites
+  'rankd': {
+    eyebrow: 'SEO & Content Demo',
+    title: 'Rankd — The Organic Growth Agency',
+    meta: '<span>Project Date: 2026</span><span>Role: Strategy, Copy, Design</span><span>Theme: High-Contrast Dark Editorial</span>',
+    html: `<p>Rankd is a conceptual SEO agency demo built to showcase search marketing systems, structured data, and content design. The copy is structured to present technical expertise in a clear, persuasive layout.</p>
+           <h3>Key Features</h3>
+           <p><strong>Technical Content Engine:</strong> A fully-designed blog calendar featuring articles on search intent, schema markup, and algorithm changes.</p>
+           <p><strong>Performance Typography:</strong> Dark mode typography using Outfit and DM Mono to create a technical, high-performance atmosphere suited for modern digital strategy.</p>`
+  },
+  'acuity': {
+    eyebrow: 'Business Strategy Demo',
+    title: 'Acuity — Boutique Consultancy',
+    meta: '<span>Project Date: 2025</span><span>Role: Copy, Position Strategy</span><span>Theme: Glassmorphic Minimalist Light</span>',
+    html: `<p>A conceptual site design for a high-end corporate consultancy. Acuity targets premium clients by replacing generic consulting buzzwords with clear, outcome-focused prose and minimalist design.</p>
+           <h3>Strategic Approach</h3>
+           <p>The positioning strategy was to create a sense of direct access and high exclusivity. The copy uses short, declarative sentences, generous white space, and thin borders to project absolute authority.</p>`
+  },
+  'ode': {
+    eyebrow: 'Editorial Demo',
+    title: 'Ode — Digital Literary Magazine',
+    meta: '<span>Project Date: 2025</span><span>Role: Editorial Direction, UI Design</span><span>Theme: Ivory Classical Serif</span>',
+    html: `<p>Ode is a digital publishing prototype. Drawing inspiration from classic print journals (like The Paris Review and Granta), it features a layout optimized for long-form reading comfort.</p>
+           <h3>Design Systems</h3>
+           <p>Utilizes Cormorant Garamond exclusively for headers and body text. The interface fades to the background to ensure that the reader's eye is focused purely on the text, utilizing double margins, drop caps, and muted backgrounds.</p>`
+  }
+};
+
+// Fallback dynamic generator for other cards (e.g. blog posts, work list rows)
+function getDynamicDetail(element) {
+  // If clicked a blog card
+  const bcTitle = element.querySelector('.bc-t')?.innerText;
+  const bcTag = element.querySelector('.bc-tag')?.innerText;
+  const bcMeta = element.querySelector('.bc-ft')?.innerText;
+  const bcText = element.querySelector('.bc-p')?.innerText;
+  
+  if (bcTitle && bcText) {
+    return {
+      eyebrow: bcTag || 'Article',
+      title: bcTitle,
+      meta: bcMeta ? `<span>${bcMeta.replace(/ · /g, '</span><span>')}</span>` : '<span>Ayesha Irfan</span>',
+      html: `<p>${bcText}</p>
+             <p>This is a featured writing piece by Ayesha Irfan. For writing commissions, literary commentary, or editorial collaboration, please reach out via the contact page.</p>
+             <h3>Behind the Craft</h3>
+             <p>Writing is the process of translating complex interior ideas into structures of ink. Every sentence is tested for cadence, clarity, and impact. When analyzing historical narratives, the goal is to reveal the human core underneath the archival dust.</p>`
+    };
+  }
+  
+  // If clicked a work row
+  const piTitle = element.querySelector('.pi-t')?.innerText;
+  const piMeta = element.querySelector('.pi-m')?.innerText;
+  const piTag = element.querySelector('.pi-tag')?.innerText;
+  
+  if (piTitle) {
+    return {
+      eyebrow: piTag || 'Portfolio Work',
+      title: piTitle,
+      meta: `<span>${piMeta || '2024–Ongoing'}</span>`,
+      html: `<p>Ayesha Irfan's role: <strong>${piMeta ? piMeta.split(' · ')[0] : 'Project Lead'}</strong>.</p>
+             <p>This represents a key chapter in Ayesha's career, spanning editing, creative strategy, content design, and cross-functional project management.</p>
+             <h3>Project Summary</h3>
+             <p>Working in this domain required managing timelines, designing clear communication systems, and aligning editorial standards with client or expectations. Success was measured not just in publication delivery, but in audience resonance and brand authority.</p>`
+    };
+  }
+  
+  return null;
+}
+
+// Modal actions
+function openModal(id, element) {
+  const modal = document.getElementById('detail-modal');
+  const modalEyebrow = document.getElementById('modal-eyebrow');
+  const modalTitle = document.getElementById('modal-title');
+  const modalMeta = document.getElementById('modal-meta');
+  const modalText = document.getElementById('modal-text');
+  
+  let data = CASE_STUDIES[id];
+  
+  // If not in static list, attempt dynamic extraction from HTML structure
+  if (!data && element) {
+    data = getDynamicDetail(element);
+  }
+  
+  if (!data) {
+    // Default fallback
+    data = {
+      eyebrow: 'Portfolio',
+      title: element?.querySelector('h3')?.innerText || 'Selected Work',
+      meta: '<span>Ayesha Irfan</span>',
+      html: '<p>A creative writing and strategy case. For detailed inquiries, project briefs, or portfolios of confidential brand strategy work, please get in touch directly.</p>'
+    };
+  }
+  
+  modalEyebrow.innerText = data.eyebrow;
+  modalTitle.innerHTML = data.title;
+  modalMeta.innerHTML = data.meta;
+  modalText.innerHTML = data.html;
+  
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden'; // prevent body scroll
+}
+
+function closeModal() {
+  const modal = document.getElementById('detail-modal');
+  modal.classList.remove('open');
+  document.body.style.overflow = ''; // restore body scroll
+}
+
+// Bind modal click handlers to portfolio items
+document.addEventListener('DOMContentLoaded', () => {
+  // Map static IDs
+  const cardBindings = [
+    { selector: '.hg-card:nth-child(1)', id: 'poetry-button' }, // Published Verse
+    { selector: '.hg-card:nth-child(2)', id: 'close-readings' }, // Close Readings
+    { selector: '.hg-card:nth-child(3)', id: 'history-ideas' },  // History of Ideas
+    { selector: '.hg-card:nth-child(4)', id: 'studio-practice' } // Studio Practice
+  ];
+  
+  cardBindings.forEach(binding => {
+    const el = document.querySelector(binding.selector);
+    if (el) {
+      // Remove default onclick="go('writing')" if we want modal popup instead
+      el.removeAttribute('onclick');
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(binding.id, el);
+      });
+    }
+  });
+  
+  // Demo cards
+  const demoCards = document.querySelectorAll('.demo-card');
+  if (demoCards[0]) {
+    demoCards[0].addEventListener('click', (e) => openModal('rankd', demoCards[0]));
+  }
+  if (demoCards[1]) {
+    demoCards[1].addEventListener('click', (e) => openModal('acuity', demoCards[1]));
+  }
+  if (demoCards[2]) {
+    demoCards[2].addEventListener('click', (e) => openModal('ode', demoCards[2]));
+  }
+  
+  // Bind dynamic extraction for rows and blog cards
+  document.querySelectorAll('.pi-row, #blog-g .bc, .poem-card, .lit-card, .wl-row').forEach(el => {
+    // Save original click handler if it goes somewhere, otherwise attach modal
+    if (!el.getAttribute('onclick')) {
+      el.addEventListener('click', (e) => {
+        openModal(null, el);
+      });
+    }
+  });
+  
+  // Modal overlay click to close
+  document.getElementById('detail-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'detail-modal') {
+      closeModal();
+    }
+  });
+  
+  // ESC key to close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+});
+
+// Contact form submission
+function sendContactMessage() {
+  const container = document.getElementById('contact-form-container');
+  const nameVal = document.getElementById('form-name').value.trim();
+  const emailVal = document.getElementById('form-email').value.trim();
+  const msgVal = document.getElementById('form-message').value.trim();
+  
+  let hasError = false;
+  
+  // Simple validation
+  const validateField = (el, val) => {
+    if (!val) {
+      el.style.borderColor = 'rgba(235, 94, 85, 0.5)';
+      el.classList.add('shake-error');
+      setTimeout(() => el.classList.remove('shake-error'), 500);
+      hasError = true;
+    } else {
+      el.style.borderColor = '';
+    }
+  };
+  
+  validateField(document.getElementById('form-name'), nameVal);
+  validateField(document.getElementById('form-email'), emailVal);
+  validateField(document.getElementById('form-message'), msgVal);
+  
+  if (hasError) return;
+  
+  // Animate loading
+  const sendBtn = container.querySelector('.fsend');
+  sendBtn.innerHTML = 'Sending...';
+  sendBtn.disabled = true;
+  
+  setTimeout(() => {
+    // Show success animation
+    container.innerHTML = `
+      <div class="success-message">
+        <div class="success-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 32l8 8 16-16"></path>
+            <circle cx="32" cy="32" r="30"></circle>
+          </svg>
+        </div>
+        <h3 class="d">Message Sent</h3>
+        <p>Thank you for reaching out, ${nameVal}. Your message has been sent successfully. Ayesha will respond to your inquiry at her earliest convenience.</p>
+      </div>
+    `;
+  }, 1000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Irfan — Writer · Literary Critic · Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #07070f;
+  --bg2: #0d0d18;
+  --surface: #11111b;
+  --surface2: #171724;
+  --border: rgba(255,255,255,0.055);
+  --border-hi: rgba(255,255,255,0.10);
+  --text: #ede9e0;
+  --muted: rgba(237,233,224,0.44);
+  --muted2: rgba(237,233,224,0.22);
+  --gold: #c9a96e;
+  --gold-dim: rgba(201,169,110,0.11);
+  --violet: #a594f9;
+  --violet-dim: rgba(165,148,249,0.09);
+  --mono: 'DM Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+.page { display: none; min-height: 100vh; animation: fadeUp 0.38s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 2.5rem; height:54px;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size:1rem; font-weight:400; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--text); cursor:pointer; transition:color 0.2s;
+}
+.nav-logo:hover { color:var(--gold); }
+.nav-links { display:flex; }
+.nav-link {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); background:none; border:none;
+  padding: 0 1.1rem; height:54px; cursor:pointer;
+  border-left: 0.5px solid var(--border);
+  transition: color 0.2s, background 0.2s;
+  position:relative;
+}
+.nav-link::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:2px; background:var(--gold);
+  transform:scaleX(0); transition:transform 0.22s;
+}
+.nav-link:hover { color:var(--text); background:rgba(255,255,255,0.018); }
+.nav-link.active { color:var(--gold); }
+.nav-link.active::after { transform:scaleX(1); }
+
+/* SHARED */
+.pt { padding-top:54px; }
+.eyebrow {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:1rem;
+  display:flex; align-items:center; gap:0.7rem;
+}
+.eyebrow::before { content:''; display:block; width:1.8rem; height:0.5px; background:var(--gold); opacity:0.45; }
+.sec { padding:5rem 2.5rem; border-top:0.5px solid var(--border); }
+.sec-sm { padding:3.5rem 2.5rem; border-top:0.5px solid var(--border); }
+h1.d { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,11vw,8.5rem); font-weight:300; line-height:0.92; letter-spacing:-0.02em; }
+h2.d { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,5.5vw,4.2rem); font-weight:300; line-height:1.05; }
+h3.d { font-family:'Cormorant Garamond',serif; font-size:clamp(1.5rem,2.8vw,2rem); font-weight:400; line-height:1.2; }
+.it { font-style:italic; color:var(--muted); }
+.gold { color:var(--gold); }
+p.b { font-size:0.87rem; color:var(--muted); line-height:1.88; font-weight:300; }
+p.b+p.b { margin-top:0.85rem; }
+.btn {
+  display:inline-flex; align-items:center; gap:0.45rem;
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--text); background:none; border:0.5px solid var(--border-hi);
+  padding:0.65rem 1.3rem; cursor:pointer; text-decoration:none;
+  transition:border-color 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover { border-color:var(--gold); background:var(--gold-dim); color:var(--gold); }
+.btn-g { border-color:var(--border); color:var(--muted); }
+
+/* ─── HOME ─── */
+.hero {
+  min-height:calc(100vh - 54px);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:3.5rem 2.5rem 4.5rem; position:relative; overflow:hidden;
+}
+.hero-aura {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 75% 28%, rgba(201,169,110,0.058) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 18% 72%, rgba(165,148,249,0.04) 0%, transparent 55%);
+}
+.hero-idx {
+  position:absolute; top:3rem; right:2.5rem;
+  font-family:var(--mono); font-size:0.56rem; color:var(--muted2); letter-spacing:0.14em; text-align:right; line-height:1.9;
+}
+.hero-bottom {
+  display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem;
+  margin-top:3rem; padding-top:2rem; border-top:0.5px solid var(--border);
+}
+.hero-sub { font-size:0.85rem; color:var(--muted); line-height:1.7; max-width:360px; }
+.hero-acts { display:flex; gap:0.7rem; flex-wrap:wrap; justify-content:flex-end; }
+.scroll-line {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:0.5px; height:3rem; background:linear-gradient(to bottom, transparent, rgba(201,169,110,0.35));
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+.strip { display:grid; grid-template-columns:repeat(4,1fr); border-top:0.5px solid var(--border); }
+.strip-cell {
+  padding:2rem 1.5rem; border-right:0.5px solid var(--border);
+  transition:background 0.22s; cursor:default;
+}
+.strip-cell:last-child { border-right:none; }
+.strip-cell:hover { background:rgba(255,255,255,0.012); }
+.sc-n { font-family:var(--mono); font-size:0.54rem; color:var(--muted2); letter-spacing:0.14em; margin-bottom:0.55rem; }
+.sc-t { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--text); margin-bottom:0.3rem; }
+.sc-s { font-size:0.7rem; color:var(--muted); line-height:1.5; }
+
+.home-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.hg-card {
+  background:var(--surface); padding:2.2rem 2rem;
+  position:relative; overflow:hidden; cursor:pointer; transition:background 0.25s;
+}
+.hg-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(150deg,rgba(255,255,255,0.035) 0%,transparent 55%);
+  pointer-events:none; opacity:0; transition:opacity 0.3s;
+}
+.hg-card:hover { background:var(--surface2); }
+.hg-card:hover::before { opacity:1; }
+.hg-card:hover .hg-accent { transform:scaleX(1); }
+.hg-card:hover .hg-arrow { opacity:1; transform:translate(3px,-3px); }
+.hg-accent {
+  position:absolute; top:0; left:0; right:0; height:1.5px;
+  transform:scaleX(0); transform-origin:left; transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+.gold-a { background:var(--gold); }
+.violet-a { background:var(--violet); }
+.hg-tag { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); margin-bottom:0.9rem; }
+.hg-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--text); margin-bottom:0.45rem; line-height:1.2; }
+.hg-card p { font-size:0.78rem; color:var(--muted); line-height:1.65; }
+.hg-arrow { position:absolute; bottom:1.4rem; right:1.4rem; font-family:var(--mono); font-size:0.65rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; }
+
+/* ─── ABOUT ─── */
+.about-split { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+.stat-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:2.5rem; }
+.sb-cell { background:var(--surface); padding:1.4rem 1.1rem; position:relative; overflow:hidden; }
+.sb-cell::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.038) 0%,transparent 55%); pointer-events:none; }
+.sb-n { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:300; color:var(--gold); line-height:1; display:block; }
+.sb-l { font-family:var(--mono); font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+
+.tl-list {}
+.tl-row {
+  display:grid; grid-template-columns:110px 1fr;
+  gap:2rem; padding:1.7rem 2.5rem;
+  border-top:0.5px solid var(--border);
+  position:relative; transition:background 0.2s;
+}
+.tl-row:hover { background:rgba(255,255,255,0.01); }
+.tl-row:hover .tl-dot { background:var(--gold); }
+.tl-y { font-family:var(--mono); font-size:0.62rem; color:var(--muted2); letter-spacing:0.1em; padding-top:0.1rem; }
+.tl-dot { position:absolute; left:calc(110px + 2.5rem); top:50%; transform:translate(-50%,-50%); width:5px; height:5px; border-radius:50%; background:var(--surface2); border:0.5px solid var(--border-hi); transition:background 0.2s; }
+.tl-role { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--text); margin-bottom:0.12rem; }
+.tl-org { font-family:var(--mono); font-size:0.6rem; color:var(--gold); letter-spacing:0.07em; margin-bottom:0.35rem; }
+.tl-desc { font-size:0.77rem; color:var(--muted); line-height:1.65; }
+
+.sk-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+.sk-grp-t { font-family:var(--mono); font-size:0.58rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:1.1rem; }
+.sk-tags { display:flex; flex-wrap:wrap; gap:0.45rem; }
+.sk-tag {
+  font-size:0.73rem; font-weight:300; color:var(--muted);
+  padding:0.32rem 0.75rem; border:0.5px solid var(--border-hi);
+  background:rgba(255,255,255,0.018); transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.sk-tag:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+
+.lang-row { display:flex; gap:1px; background:var(--border); margin-top:3rem; }
+.lang-cell { flex:1; background:var(--surface); padding:1.2rem 1.4rem; }
+.lang-n { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--text); margin-bottom:0.2rem; }
+.lang-lv { font-family:var(--mono); font-size:0.58rem; color:var(--muted); letter-spacing:0.08em; }
+.lang-bar { height:0.5px; background:var(--border-hi); margin-top:0.7rem; position:relative; }
+.lang-fill { position:absolute; top:0; left:0; height:100%; background:var(--gold); }
+
+/* ─── WORK ─── */
+.wf-bar {
+  display:flex; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:0 2.5rem; position:sticky; top:54px; z-index:100;
+  background:rgba(7,7,15,0.92); backdrop-filter:blur(16px);
+}
+.fb {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--muted); background:none; border:none;
+  padding:0.85rem 1.2rem; cursor:pointer;
+  border-right:0.5px solid var(--border); transition:color 0.2s,background 0.2s;
+  position:relative;
+}
+.fb::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transition:transform 0.22s; }
+.fb:hover { color:var(--text); }
+.fb.active { color:var(--gold); }
+.fb.active::after { transform:scaleX(1); }
+
+.pi-list {}
+.pi-row {
+  display:grid; grid-template-columns:56px 1fr auto;
+  align-items:center; gap:2rem; padding:1.9rem 2.5rem;
+  border-bottom:0.5px solid var(--border);
+  transition:background 0.2s; cursor:pointer;
+}
+.pi-row:hover { background:rgba(255,255,255,0.013); }
+.pi-row:hover .pi-n { color:var(--gold); }
+.pi-row:hover .pi-ar { opacity:1; transform:translate(3px,-3px); }
+.pi-n { font-family:var(--mono); font-size:0.58rem; color:var(--muted2); letter-spacing:0.1em; transition:color 0.2s; }
+.pi-t { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:400; color:var(--text); margin-bottom:0.15rem; }
+.pi-m { font-size:0.7rem; color:var(--muted); }
+.pi-tag { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); padding:0.22rem 0.55rem; border:0.5px solid var(--border); white-space:nowrap; }
+.pi-ar { font-family:var(--mono); font-size:0.68rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; margin-left:0.6rem; }
+
+.demo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.demo-card {
+  background:var(--surface); padding:2rem 1.75rem;
+  position:relative; overflow:hidden; transition:background 0.25s;
+}
+.demo-card:hover { background:var(--surface2); }
+.dc-label { font-family:var(--mono); font-size:0.54rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted2); margin-bottom:0.9rem; display:flex; align-items:center; justify-content:space-between; }
+.dc-live { color:#5be09a; font-size:0.5rem; display:flex; align-items:center; gap:0.28rem; }
+.dc-live::before { content:''; width:4px; height:4px; border-radius:50%; background:#5be09a; display:block; animation:blink 1.9s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+.dc-name { font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:400; color:var(--text); margin-bottom:0.4rem; }
+.dc-desc { font-size:0.76rem; color:var(--muted); line-height:1.62; margin-bottom:1.1rem; }
+.dc-svcs { display:flex; flex-wrap:wrap; gap:0.38rem; }
+.dc-svc { font-family:var(--mono); font-size:0.53rem; color:var(--muted2); padding:0.18rem 0.48rem; border:0.5px solid var(--border); }
+
+/* ─── WRITING ─── */
+.writing-split { display:grid; grid-template-columns:1fr 1.15fr; gap:4rem; align-items:end; padding:5rem 2.5rem 3rem; }
+
+.poem-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.poem-card {
+  background:var(--surface); padding:2.4rem 2.1rem;
+  cursor:pointer; transition:background 0.3s; position:relative; overflow:hidden;
+}
+.poem-card::after { content:''; position:absolute; inset:0; background:linear-gradient(155deg,rgba(165,148,249,0.045) 0%,transparent 55%); pointer-events:none; opacity:0; transition:opacity 0.3s; }
+.poem-card:hover { background:var(--surface2); }
+.poem-card:hover::after { opacity:1; }
+.poem-plat { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--violet); margin-bottom:0.7rem; display:flex; align-items:center; gap:0.45rem; }
+.poem-plat::before { content:''; display:block; width:1rem; height:0.5px; background:var(--violet); opacity:0.45; }
+.poem-t { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; font-style:italic; color:var(--text); line-height:1.2; margin-bottom:0.7rem; }
+.poem-q { font-family:'Cormorant Garamond',serif; font-size:0.92rem; font-style:italic; color:var(--muted); line-height:1.85; border-left:1px solid rgba(165,148,249,0.22); padding-left:1rem; margin-bottom:0.9rem; }
+.poem-m { font-family:var(--mono); font-size:0.56rem; color:var(--muted2); letter-spacing:0.07em; }
+
+/* LITERARY ANALYSIS */
+.lit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.lit-card {
+  background:var(--surface); padding:2.5rem 2.1rem;
+  cursor:pointer; transition:background 0.25s; position:relative;
+}
+.lit-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+.lit-card:hover { background:var(--surface2); }
+.lit-card:hover::before { transform:scaleX(1); }
+.lit-card:hover .lc-ar { opacity:1; transform:translate(3px,-3px); }
+.lc-tag { font-family:var(--mono); font-size:0.56rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; }
+.lc-t { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:400; color:var(--text); line-height:1.2; margin-bottom:0.55rem; }
+.lc-sub { font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; color:var(--muted); margin-bottom:0.75rem; }
+.lc-p { font-size:0.78rem; color:var(--muted); line-height:1.68; }
+.lc-ft { display:flex; justify-content:space-between; align-items:center; margin-top:1.4rem; }
+.lc-read { font-family:var(--mono); font-size:0.55rem; color:var(--muted2); letter-spacing:0.08em; }
+.lc-ar { font-family:var(--mono); font-size:0.65rem; color:var(--gold); opacity:0; transition:opacity 0.2s,transform 0.2s; }
+
+.writing-list {}
+.wl-row {
+  display:grid; grid-template-columns:1fr auto auto;
+  align-items:center; gap:2rem; padding:1.45rem 2.5rem;
+  border-bottom:0.5px solid var(--border);
+  transition:background 0.2s; cursor:pointer;
+}
+.wl-row:hover { background:rgba(255,255,255,0.01); }
+.wl-t { font-family:'Cormorant Garamond',serif; font-size:1.12rem; font-weight:400; color:var(--text); margin-bottom:0.14rem; }
+.wl-pub { font-size:0.7rem; color:var(--muted); }
+.wl-type { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); }
+.wl-yr { font-family:var(--mono); font-size:0.58rem; color:var(--muted2); }
+
+/* ─── BLOG ─── */
+.blog-filter {
+  display:flex; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:0 2.5rem; position:sticky; top:54px; z-index:100;
+  background:rgba(7,7,15,0.92); backdrop-filter:blur(16px);
+}
+.blog-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.bc {
+  background:var(--surface); padding:2.4rem 2.1rem;
+  cursor:pointer; transition:background 0.25s; position:relative;
+}
+.bc::before { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+.bc:hover { background:var(--surface2); }
+.bc:hover::before { transform:scaleX(1); }
+.bc.gold-t::before { background:var(--gold); }
+.bc.violet-t::before { background:var(--violet); }
+.bc-tag { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.85rem; }
+.bc.gold-t .bc-tag { color:var(--gold); }
+.bc.violet-t .bc-tag { color:var(--violet); }
+.bc-t { font-family:'Cormorant Garamond',serif; font-size:1.42rem; font-weight:400; color:var(--text); line-height:1.2; margin-bottom:0.55rem; }
+.bc-p { font-size:0.77rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem; }
+.bc-ft { display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.56rem; color:var(--muted2); }
+
+/* wide card */
+.bc-wide { grid-column:span 2; }
+.bc-wide .bc-t { font-size:1.85rem; }
+
+.newsletter {
+  margin:4rem 2.5rem 0; background:var(--surface); border:0.5px solid var(--border);
+  padding:3rem 2.8rem; display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;
+  position:relative; overflow:hidden;
+}
+.newsletter::before { content:''; position:absolute; inset:0; background:linear-gradient(155deg,rgba(201,169,110,0.038) 0%,transparent 50%); pointer-events:none; }
+.nl-h { font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:300; line-height:1.15; color:var(--text); }
+.nl-h em { font-style:italic; color:var(--muted); }
+.nl-form { display:flex; gap:0; }
+.nl-in {
+  flex:1; font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:300;
+  color:var(--text); background:rgba(255,255,255,0.04);
+  border:0.5px solid var(--border-hi); border-right:none; padding:0.72rem 1rem;
+  outline:none; transition:border-color 0.2s;
+}
+.nl-in::placeholder { color:var(--muted2); }
+.nl-in:focus { border-color:var(--gold); }
+.nl-btn {
+  font-family:var(--mono); font-size:0.58rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--bg); background:var(--gold); border:0.5px solid var(--gold);
+  padding:0.72rem 1.2rem; cursor:pointer; white-space:nowrap; transition:background 0.2s;
+}
+.nl-btn:hover { background:var(--text); border-color:var(--text); }
+
+/* ─── CONTACT ─── */
+.ct-hero { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start; padding:5rem 2.5rem 4rem; }
+.ct-big { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,5.5rem); font-weight:300; line-height:0.95; color:var(--text); }
+.ct-big em { font-style:italic; color:var(--muted); }
+.ct-item { display:flex; align-items:flex-start; gap:1.4rem; padding:1.4rem 0; border-bottom:0.5px solid var(--border); }
+.ci-l { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); min-width:65px; padding-top:0.08rem; }
+.ci-v { font-size:0.83rem; color:var(--text); line-height:1.5; }
+.ci-v a { color:var(--text); text-decoration:none; transition:color 0.2s; }
+.ci-v a:hover { color:var(--gold); }
+.avail { display:flex; align-items:center; gap:0.45rem; font-family:var(--mono); font-size:0.58rem; letter-spacing:0.1em; color:#5be09a; padding:1.4rem 0; border-bottom:0.5px solid var(--border); }
+.av-dot { width:5px; height:5px; border-radius:50%; background:#5be09a; animation:blink 2s infinite; }
+.fg { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin-bottom:0.9rem; }
+.ff { display:flex; flex-direction:column; gap:0.38rem; }
+.ff-full { grid-column:1/-1; }
+.fl { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.11em; text-transform:uppercase; color:var(--muted2); }
+.fi, .ft {
+  font-family:'Outfit',sans-serif; font-size:0.8rem; font-weight:300;
+  color:var(--text); background:rgba(255,255,255,0.028);
+  border:0.5px solid var(--border-hi); padding:0.72rem 0.95rem; outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.fi::placeholder,.ft::placeholder { color:var(--muted2); }
+.fi:focus,.ft:focus { border-color:var(--gold); background:rgba(201,169,110,0.04); }
+.ft { resize:vertical; min-height:110px; }
+.fsend {
+  margin-top:0.9rem; font-family:var(--mono); font-size:0.6rem; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--bg); background:var(--gold); border:none; padding:0.88rem 2.4rem;
+  cursor:pointer; transition:background 0.2s; display:inline-flex; align-items:center; gap:0.5rem;
+}
+.fsend:hover { background:var(--text); }
+
+/* FOOTER */
+footer { padding:1.4rem 2.5rem; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; }
+.fc { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; color:var(--muted2); }
+.fl-row { display:flex; gap:1.4rem; }
+.fl-row a { font-family:var(--mono); font-size:0.55rem; letter-spacing:0.1em; color:var(--muted2); text-decoration:none; transition:color 0.2s; }
+.fl-row a:hover { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="go('home')">Ayesha Irfan</span>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="go('home')">Home</button>
+    <button class="nav-link" onclick="go('about')">About</button>
+    <button class="nav-link" onclick="go('work')">Work</button>
+    <button class="nav-link" onclick="go('writing')">Writing</button>
+    <button class="nav-link" onclick="go('blog')">Blog</button>
+    <button class="nav-link" onclick="go('contact')">Contact</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active pt">
+  <section class="hero">
+    <div class="hero-aura"></div>
+    <div class="hero-idx">Dhaka, Bangladesh<br>ayeshairfan.work@gmail.com<br>Est. 2018</div>
+    <div class="eyebrow">Portfolio</div>
+    <h1 class="d">Ayesha<br><em class="it">Irfan</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Writer. Critic. Strategist. I work with language the way a surgeon works with light — precisely, and with full knowledge of what's underneath.</p>
+      <div class="hero-acts">
+        <button class="btn" onclick="go('writing')">Read my work ↗</button>
+        <button class="btn btn-g" onclick="go('contact')">Get in touch</button>
+      </div>
+    </div>
+    <div class="scroll-line"></div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-cell"><div class="sc-n">01</div><div class="sc-t">Literary Writing</div><div class="sc-s">Poetry, criticism, analysis. Language as thought made visible.</div></div>
+    <div class="strip-cell"><div class="sc-n">02</div><div class="sc-t">Content Strategy</div><div class="sc-s">SEO, brand voice, systems. Clarity as competitive advantage.</div></div>
+    <div class="strip-cell"><div class="sc-n">03</div><div class="sc-t">Editorial</div><div class="sc-s">From EIC to contributor — building publications that last.</div></div>
+    <div class="strip-cell"><div class="sc-n">04</div><div class="sc-t">Project Direction</div><div class="sc-s">Co-founder, Loophaus. Vision turned into delivery, daily.</div></div>
+  </div>
+
+  <section class="sec">
+    <div class="eyebrow">Selected work</div>
+    <div class="home-grid">
+      <div class="hg-card" onclick="go('writing')">
+        <div class="hg-accent violet-a"></div>
+        <div class="hg-tag">Poetry · Button Poetry</div>
+        <h3>Published Verse</h3>
+        <p>Selected poems published on Button Poetry — a globally recognised platform for spoken word and literary poetry. 2020–2021.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('writing')">
+        <div class="hg-accent gold-a"></div>
+        <div class="hg-tag">Literary Analysis</div>
+        <h3>Close Readings & Criticism</h3>
+        <p>Dissections of Dickinson, Keats, Shakespeare — not summaries, but arguments. Literature as a living conversation across centuries.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('blog')">
+        <div class="hg-accent gold-a"></div>
+        <div class="hg-tag">Literature Research</div>
+        <h3>History of Ideas</h3>
+        <p>17th century literature, lead poisoning as beauty standard, women in corsets and silence. The body and the page as sites of power.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+      <div class="hg-card" onclick="go('work')">
+        <div class="hg-accent violet-a"></div>
+        <div class="hg-tag">Agency · Co-founder</div>
+        <h3>Loophaus</h3>
+        <p>A founder-led digital agency built from the ground up. SEO, UI/UX, graphic design — strategy and copy are mine.</p>
+        <span class="hg-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fc">© 2026 Ayesha Irfan — All rights reserved</span>
+    <div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a><a href="https://loophaus.tech" target="_blank">Loophaus</a></div>
+  </footer>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="page-about" class="page pt">
+  <section class="sec" style="border-top:none;">
+    <div class="about-split">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 class="d">Words have<br>always been<br><em class="it">the work.</em></h2>
+        <div class="stat-bar">
+          <div class="sb-cell"><span class="sb-n">7+</span><span class="sb-l">Years active</span></div>
+          <div class="sb-cell"><span class="sb-n">5</span><span class="sb-l">Disciplines</span></div>
+          <div class="sb-cell"><span class="sb-n">4</span><span class="sb-l">Languages</span></div>
+        </div>
+      </div>
+      <div style="padding-top:0.5rem;">
+        <p class="b">I started writing because I had things to say. I kept writing because it turned out other people needed someone who could say them well.</p>
+        <p class="b">Literature came first — poetry published on Button Poetry, a stint as Editor in Chief at a literary publication before I was twenty, feature writing about youth, culture, and the way language shapes both. My criticism is interested in what texts do to people, not just what they mean: why Keats matters to a grieving twenty-year-old, why Dickinson's dashes are an act of rebellion, why the suppression of women's bodies and voices are the same story told twice.</p>
+        <p class="b">The strategy work followed naturally. If you understand how language moves people, you understand marketing. Today I co-run Loophaus with my husband — SEO, content systems, brand copy — and lead projects at BDS Digital Marketing Agency. But the literary mind is always underneath it.</p>
+        <p class="b" style="margin-top:1.2rem;">Based in Dhaka. Working globally. Writing always.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Experience</div>
+    <div class="tl-list">
+      <div class="tl-row"><div class="tl-y">2026 — Now</div><div class="tl-dot"></div><div><div class="tl-role">Project Manager</div><div class="tl-org">BDS Digital Marketing Agency</div><div class="tl-desc">End-to-end digital campaign management. SEO strategy, local visibility, cross-functional team coordination, client performance reporting.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2024 — Ongoing</div><div class="tl-dot"></div><div><div class="tl-role">Co-founder · Strategy & Copy</div><div class="tl-org">Loophaus</div><div class="tl-desc">Founded a lean digital agency with my husband. SEO & content, UI/UX, graphic design. I own strategy, copy, and creative direction across all three sub-brands.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2023 — 2024</div><div class="tl-dot"></div><div><div class="tl-role">Student Consultant</div><div class="tl-org">Align Consultancy BD</div><div class="tl-desc">Business and digital strategy consulting. Website planning, WordPress implementation, client-facing research and presentations.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2023</div><div class="tl-dot"></div><div><div class="tl-role">Freelance Writer</div><div class="tl-org">Independent</div><div class="tl-desc">Long-form and short-form content across multiple niches. Analytics-informed direction. Consistent delivery for global clients.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2021</div><div class="tl-dot"></div><div><div class="tl-role">Recruiter</div><div class="tl-org">BIGO</div><div class="tl-desc">Full-cycle recruitment. Sourcing, screening, onboarding. Structured hiring strategies aligned with organisational growth.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2020 — 2021</div><div class="tl-dot"></div><div><div class="tl-role">Contributing Writer</div><div class="tl-org">Button Poetry</div><div class="tl-desc">Poetry published on a globally recognised literary platform. Expressive, impact-first writing for a dedicated audience of readers.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2019 — 2020</div><div class="tl-dot"></div><div><div class="tl-role">Staff Writer</div><div class="tl-org">New Age Youth</div><div class="tl-desc">Feature articles on youth culture, ideas, and social narratives. Editorial voice development, headline craft, consistent publishing.</div></div></div>
+      <div class="tl-row"><div class="tl-y">2018 — 2019</div><div class="tl-dot"></div><div><div class="tl-role">Editor in Chief</div><div class="tl-org">Paperback Stories</div><div class="tl-desc">Led editorial direction and content strategy. Managed a team of writers. Full publishing workflow from concept to final output.</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Skills</div>
+    <div class="sk-grid">
+      <div>
+        <div class="sk-grp-t">Writing & Literary</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Literary criticism</span><span class="sk-tag">Close reading</span><span class="sk-tag">Poetry</span><span class="sk-tag">Long-form writing</span><span class="sk-tag">Short-form copy</span><span class="sk-tag">Editing</span><span class="sk-tag">Brand voice</span><span class="sk-tag">Headline writing</span><span class="sk-tag">Journalism</span><span class="sk-tag">Storytelling</span><span class="sk-tag">Content strategy</span><span class="sk-tag">Scriptwriting</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Strategy & Management</div>
+        <div class="sk-tags">
+          <span class="sk-tag">SEO strategy</span><span class="sk-tag">Project management</span><span class="sk-tag">Client management</span><span class="sk-tag">Campaign delivery</span><span class="sk-tag">Performance reporting</span><span class="sk-tag">Digital strategy</span><span class="sk-tag">Consulting</span><span class="sk-tag">Research & analysis</span><span class="sk-tag">Presentations</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Editorial</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Editorial direction</span><span class="sk-tag">Publishing workflow</span><span class="sk-tag">Team management</span><span class="sk-tag">Style guides</span><span class="sk-tag">Commissioning</span><span class="sk-tag">Copy editing</span><span class="sk-tag">Structural editing</span>
+        </div>
+      </div>
+      <div>
+        <div class="sk-grp-t">Tools & Platforms</div>
+        <div class="sk-tags">
+          <span class="sk-tag">WordPress</span><span class="sk-tag">Google Search Console</span><span class="sk-tag">GA4</span><span class="sk-tag">Ahrefs / SEMrush</span><span class="sk-tag">Fiverr</span><span class="sk-tag">Office Suite</span><span class="sk-tag">Social media</span>
+        </div>
+      </div>
+    </div>
+    <div class="lang-row">
+      <div class="lang-cell"><div class="lang-n">English</div><div class="lang-lv">Full professional</div><div class="lang-bar"><div class="lang-fill" style="width:96%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Bengali</div><div class="lang-lv">Native / bilingual</div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Hindi</div><div class="lang-lv">Native / bilingual</div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+      <div class="lang-cell"><div class="lang-n">Urdu</div><div class="lang-lv">Limited working</div><div class="lang-bar"><div class="lang-fill" style="width:30%"></div></div></div>
+    </div>
+  </section>
+
+  <footer><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ WORK ═══════════ -->
+<div id="page-work" class="page pt">
+  <section class="sec" style="border-top:none; padding-bottom:2rem;">
+    <div class="eyebrow">Work</div>
+    <h2 class="d">Things I've<br><em class="it">built.</em></h2>
+  </section>
+  <div class="wf-bar">
+    <button class="fb active" onclick="fw('all',this)">All</button>
+    <button class="fb" onclick="fw('agency',this)">Agency</button>
+    <button class="fb" onclick="fw('demo',this)">Demo Sites</button>
+    <button class="fb" onclick="fw('editorial',this)">Editorial</button>
+    <button class="fb" onclick="fw('consulting',this)">Consulting</button>
+  </div>
+  <div class="pi-list" id="pi-list">
+    <div class="pi-row" data-cat="agency"><div class="pi-n">01</div><div><div class="pi-t">Loophaus — Agency Strategy & Copy</div><div class="pi-m">Co-founder · 2024 – Present · Dhaka</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Agency</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="agency"><div class="pi-n">02</div><div><div class="pi-t">BDS Digital Marketing — Project Lead</div><div class="pi-m">Project Manager · 2026 – Present</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Agency</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">03</div><div><div class="pi-t">Paperback Stories — Editor in Chief</div><div class="pi-m">Editorial direction · team management · publishing · 2018–2019</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Editorial</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">04</div><div><div class="pi-t">New Age Youth — Staff Writer</div><div class="pi-m">Youth culture, ideas & social commentary · 2019–2020</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Journalism</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">05</div><div><div class="pi-t">Button Poetry — Contributing Writer</div><div class="pi-m">Published poetry · global literary platform · 2020–2021</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Poetry</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="editorial"><div class="pi-n">06</div><div><div class="pi-t">Freelance Writing — Multi-niche</div><div class="pi-m">Long-form, short-form, SEO content · 2020–2023</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Copywriting</span><span class="pi-ar">↗</span></div></div>
+    <div class="pi-row" data-cat="consulting"><div class="pi-n">07</div><div><div class="pi-t">Align Consultancy BD — Digital Strategy</div><div class="pi-m">Business & digital strategy · WordPress · 2023–2024</div></div><div style="display:flex;align-items:center;gap:0.7rem;"><span class="pi-tag">Consulting</span><span class="pi-ar">↗</span></div></div>
+  </div>
+
+  <section class="sec" id="demo-sec" style="padding-bottom:1.5rem;">
+    <div class="eyebrow">Loophaus Demo Sites</div>
+    <p class="b" style="max-width:500px; margin-bottom:2.5rem;">Three sub-brands, three distinct identities — each built to demonstrate exactly what Loophaus offers. My hand is in the copy, positioning, and content architecture of all three.</p>
+  </section>
+  <div class="demo-grid" id="demo-g">
+    <div class="demo-card"><div class="dc-label"><span>SEO & Content</span><span class="dc-live">Live</span></div><div class="dc-name" style="color:#c8f059;">Rankd</div><div class="dc-desc">Dark-themed SEO agency demo. Filterable case studies, 52-post blog calendar, JSON-LD schema, and fully SEO-optimised copy — written by me.</div><div class="dc-svcs"><span class="dc-svc">SEO Audits</span><span class="dc-svc">Content Writing</span><span class="dc-svc">Link Building</span><span class="dc-svc">Technical SEO</span></div></div>
+    <div class="demo-card"><div class="dc-label"><span>UI/UX Design</span><span class="dc-live">Live</span></div><div class="dc-name" style="color:#1d6bf3;">Wirrd</div><div class="dc-desc">Swiss-grid UI/UX demo. Deep navy base, electric blue accent, Figma-style CSS hero. Four detailed case studies with positioning copy.</div><div class="dc-svcs"><span class="dc-svc">UX Research</span><span class="dc-svc">Wireframing</span><span class="dc-svc">Prototyping</span><span class="dc-svc">Design Systems</span></div></div>
+    <div class="demo-card"><div class="dc-label"><span>Graphic Design</span><span class="dc-live">Live</span></div><div class="dc-name" style="color:#8b5cf6;">Inkd</div><div class="dc-desc">Editorial graphic design demo. Electric violet, Playfair Display. Brand identity, packaging, illustrations — copy and concept by me.</div><div class="dc-svcs"><span class="dc-svc">Brand Identity</span><span class="dc-svc">Packaging</span><span class="dc-svc">Print</span><span class="dc-svc">Pitch Decks</span></div></div>
+  </div>
+
+  <footer style="margin-top:4rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://loophaus.tech" target="_blank">Loophaus</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ WRITING ═══════════ -->
+<div id="page-writing" class="page pt">
+
+  <div class="writing-split">
+    <div>
+      <div class="eyebrow">Writing</div>
+      <h2 class="d">The personal<br><em class="it">work.</em></h2>
+    </div>
+    <div>
+      <p class="b">Before the briefs and the keyword research, there was the page. Poetry on Button Poetry. Features in New Age Youth. And the slow, obsessive work of reading literature closely enough to argue with it.</p>
+      <p class="b" style="margin-top:0.85rem;">This section holds the work that exists because it had to — not because someone commissioned it.</p>
+    </div>
+  </div>
+
+  <!-- Poetry -->
+  <section class="sec" style="border-top:0.5px solid var(--border); padding-bottom:1.5rem;">
+    <div class="eyebrow">Poetry — Button Poetry, 2020–2021</div>
+  </section>
+  <div class="poem-grid">
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2021</div><div class="poem-t">"On the Weight of Accumulated Silences"</div><div class="poem-q">There are things I swallowed whole<br>that still move inside me —<br>whole rooms I have carried in my chest.</div><div class="poem-m">Published · Written form · Identity</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2021</div><div class="poem-t">"Cartography of a Body That Forgot Itself"</div><div class="poem-q">I have mapped myself in other people's languages<br>and come home to a country<br>that no longer recognises my handwriting.</div><div class="poem-m">Published · Diaspora · Language</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2020</div><div class="poem-t">"Instructions for Leaving Without Looking Back"</div><div class="poem-q">Pack light. Leave the mirrors.<br>The version of you that lives there<br>has already moved on.</div><div class="poem-m">Published · Prose poetry · Grief</div></div>
+    <div class="poem-card"><div class="poem-plat">Button Poetry · 2020</div><div class="poem-t">"Bilingual"</div><div class="poem-q">In Bengali I am soft.<br>In English I am precise.<br>Neither is the whole of me.</div><div class="poem-m">Published · Language · Identity</div></div>
+  </div>
+
+  <!-- Literary Analysis -->
+  <section class="sec" style="padding-bottom:1.5rem;">
+    <div class="eyebrow">Literary Analysis — Close Readings</div>
+    <p class="b" style="max-width:540px; margin-bottom:2.5rem;">Not summaries. Arguments. Each piece takes a single text and presses on it until something true comes out.</p>
+  </section>
+  <div class="lit-grid">
+    <div class="lit-card"><div class="lc-tag">Emily Dickinson · Poetry</div><div class="lc-t">Because I Could Not Stop for Death</div><div class="lc-sub">On the grammar of dying and the politeness of eternity</div><div class="lc-p">Dickinson's death poem is not morbid. It is courteous to the point of irony — a carriage ride with Death as a gentleman caller, immortality in the back seat. This reading argues that the poem's true subject is not death at all, but the compression of a lifetime into a single, unhurried afternoon.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">John Keats · Odes</div><div class="lc-t">What Keats Is Really About</div><div class="lc-sub">Beauty, death, and the terror of being twenty-five</div><div class="lc-p">Keats wrote his great odes knowing he was dying. Every line of the Nightingale, the Grecian Urn, Autumn — they are a man trying to stop time with language. This piece examines why that urgency still reaches us two centuries later, and why Keats is the poet for anyone who has ever wanted something they cannot hold.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">William Shakespeare · Tragedies</div><div class="lc-t">Why Shakespeare Still Matters</div><div class="lc-sub">Not because he is canonical. Because he is ruthlessly accurate.</div><div class="lc-p">The argument for Shakespeare is not that he invented words or that he is taught in schools. It is that he understood — with unsettling precision — how people lie to themselves. Othello is not a play about jealousy. It is a play about a man who needs to believe a story. This reading asks why that remains one of the most contemporary things ever written.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">Sylvia Plath · Confessional poetry</div><div class="lc-t">Lady Lazarus and the Performance of Survival</div><div class="lc-sub">On spectacle, resurrection, and the female body as exhibit</div><div class="lc-p">Plath's poem is theatrical in a way that has been called excessive, which is precisely the point. Lady Lazarus performs her own death for an audience that has come to watch. This reading argues that the poem is not confessional — it is accusatory, and the indictment is aimed directly at the reader.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">Charlotte Brontë · Victorian fiction</div><div class="lc-t">Jane Eyre and the Radical Act of Saying No</div><div class="lc-sub">On refusal as a literary and moral position</div><div class="lc-p">What makes Jane Eyre revolutionary is not that she finds love. It is that she leaves it twice — once for self-respect, once for integrity. In a genre built on women's accommodation, Brontë wrote a woman who will not be managed, and the novel has never stopped being uncomfortable for exactly that reason.</div><div class="lc-ft"><span class="lc-read">4 min read</span><span class="lc-ar">↗</span></div></div>
+    <div class="lit-card"><div class="lc-tag">T.S. Eliot · Modernism</div><div class="lc-t">The Waste Land as a Portrait of Collapse</div><div class="lc-sub">Fragmentation, myth, and the wreckage of certainty</div><div class="lc-p">Eliot published The Waste Land in 1922, three years after the war that dismantled a continent's belief in progress. The poem's famous difficulty is not obscurantism — it is mimicry. This piece argues that the fragmentation is the meaning, and that reading it in pieces is the only honest way to read it.</div><div class="lc-ft"><span class="lc-read">5 min read</span><span class="lc-ar">↗</span></div></div>
+  </div>
+
+  <!-- Prose & journalism -->
+  <section class="sec" style="padding-bottom:1.5rem;">
+    <div class="eyebrow">Articles, Features & Prose</div>
+  </section>
+  <div class="writing-list">
+    <div class="wl-row"><div><div class="wl-t">The Language We Inherit and the Ones We Choose</div><div class="wl-pub">New Age Youth · Essay</div></div><div class="wl-type">Essay</div><div class="wl-yr">2020</div></div>
+    <div class="wl-row"><div><div class="wl-t">What Happens When Young People Stop Reading the News</div><div class="wl-pub">New Age Youth · Commentary</div></div><div class="wl-type">Opinion</div><div class="wl-yr">2020</div></div>
+    <div class="wl-row"><div><div class="wl-t">The Editorial Voice: Building a Publication With a Point of View</div><div class="wl-pub">Personal essay</div></div><div class="wl-type">Essay</div><div class="wl-yr">2019</div></div>
+    <div class="wl-row"><div><div class="wl-t">Three Bangladeshi Films That Understand Silence</div><div class="wl-pub">New Age Youth · Cultural criticism</div></div><div class="wl-type">Criticism</div><div class="wl-yr">2019</div></div>
+    <div class="wl-row"><div><div class="wl-t">SEO for Humans: Writing Content That Actually Gets Found</div><div class="wl-pub">Rankd · Loophaus</div></div><div class="wl-type">Strategy</div><div class="wl-yr">2025</div></div>
+  </div>
+
+  <footer style="margin-top:3rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Commission writing</a></div></footer>
+</div>
+
+<!-- ═══════════ BLOG ═══════════ -->
+<div id="page-blog" class="page pt">
+  <section class="sec" style="border-top:none; padding-bottom:3rem;">
+    <div class="eyebrow">Blog</div>
+    <h2 class="d">Thinking<br><em class="it">out loud.</em></h2>
+    <p class="b" style="max-width:480px; margin-top:1.4rem;">Two tracks: literature research — history, bodies, suppression, and the archive — and writing craft. Every piece 3–5 minutes.</p>
+  </section>
+
+  <div class="blog-filter">
+    <button class="fb active" onclick="fb2('all',this)">All</button>
+    <button class="fb" onclick="fb2('lit',this)">Literature Research</button>
+    <button class="fb" onclick="fb2('craft',this)">Writing & Craft</button>
+    <button class="fb" onclick="fb2('agency',this)">Agency & Strategy</button>
+  </div>
+
+  <div class="blog-grid" id="blog-g" style="margin-top:1px;">
+
+    <div class="bc gold-t bc-wide" data-bcat="lit">
+      <div class="bc-tag">Literature Research · Featured</div>
+      <div class="bc-t">Ceruse, Arsenic, and the Price of White Skin: How Women Poisoned Themselves to Be Beautiful</div>
+      <div class="bc-p">For two centuries, the fashionable complexion was achieved with ceruse — white lead paste applied directly to the face. The women who used it knew, eventually, what it was doing. The rashes, the hair loss, the tremors. They used it anyway. This piece asks what it means when a beauty standard demands self-destruction, and draws the line forward to every standard that has come since.</div>
+      <div class="bc-ft"><span>May 2026 · 5 min read</span><span>History · Women · Body</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">Laced Tight: The Corset, the Spine, and the Politics of the Silhouette</div>
+      <div class="bc-p">The corset was not merely a garment. It was an argument about what a woman's body was for — and who got to decide. Tightlacing caused fainting, fractured ribs, and displaced organs. Physicians protested. Fashion did not care. A short history of how clothing became coercion, and why the women who wore it are more complicated than victims.</div>
+      <div class="bc-ft"><span>April 2026 · 4 min read</span><span>History · Fashion · Power</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">What the 17th Century Read: Literature, Plague, and the Pamphlet Wars</div>
+      <div class="bc-p">The seventeenth century was the age of the pamphlet — cheap, anonymous, inflammatory. It was also the century of Milton, Donne, and Marvell. Between the pulpit and the printing press, an entirely new literary culture was being invented. This piece maps what people actually read, and why the gap between canonical and popular is a lie we still tell.</div>
+      <div class="bc-ft"><span>March 2026 · 5 min read</span><span>17th Century · Print Culture</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">The Madwoman in the Attic Is Not a Metaphor</div>
+      <div class="bc-p">Victorian medicine diagnosed inconvenient women with hysteria. Convenient women with the same symptoms were called sensitive. The difference was compliance. Drawing on Sandra Gilbert and Susan Gubar — and on the actual case histories of women committed to asylums in the 1860s — this piece examines what it meant to be a woman with an interior life in an era that had no use for one.</div>
+      <div class="bc-ft"><span>Feb 2026 · 4 min read</span><span>Victorian · Women · Medicine</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="lit">
+      <div class="bc-tag">Literature Research</div>
+      <div class="bc-t">Women Who Wrote Under Men's Names, and What That Cost Them</div>
+      <div class="bc-p">George Eliot was Mary Ann Evans. George Sand was Amantine Dupin. The Brontës published as Currer, Ellis, and Acton Bell. The pseudonym was not modesty — it was survival. This piece examines what it means to need to disappear in order to be heard, and asks whether the women who succeeded under false names were liberated or simply more effectively erased.</div>
+      <div class="bc-ft"><span>Jan 2026 · 4 min read</span><span>Canon · Women Writers</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft · Featured</div>
+      <div class="bc-t">The Brief Is Never the Brief: What Clients Mean When They Ask for Content</div>
+      <div class="bc-p">Every project starts with a brief. Most briefs are wrong — not because clients are difficult, but because they haven't yet found the language for what they actually need. On closing that gap before the first revision.</div>
+      <div class="bc-ft"><span>June 2026 · 4 min read</span><span>Strategy · Copywriting</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">Why "Write Naturally" Is the Worst Writing Advice</div>
+      <div class="bc-p">Natural writing is invisible craft — technique so practiced it stops showing its seams. What people call "natural" is the result of ten drafts and ruthless deletion. On what is actually underneath.</div>
+      <div class="bc-ft"><span>May 2026 · 3 min read</span><span>Craft</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">On Writing in Your Second Language</div>
+      <div class="bc-p">I think in Bengali. I write most of my professional work in English. There is a distance between those two facts I've never fully resolved — and that distance, I've come to believe, is where the good writing lives.</div>
+      <div class="bc-ft"><span>March 2026 · 4 min read</span><span>Language · Personal</span></div>
+    </div>
+
+    <div class="bc violet-t" data-bcat="craft">
+      <div class="bc-tag">Writing & Craft</div>
+      <div class="bc-t">What I Learned Running a Literary Magazine at 19</div>
+      <div class="bc-p">I became Editor in Chief of Paperback Stories before I fully understood what an editor was. Most of what I know about managing people and maintaining standards, I learned in that role.</div>
+      <div class="bc-ft"><span>Feb 2026 · 3 min read</span><span>Editorial · Career</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="agency">
+      <div class="bc-tag">Agency & Strategy</div>
+      <div class="bc-t">Running a Founder-Led Agency With Your Spouse</div>
+      <div class="bc-p">We share a whiteboard and occasionally a very loud disagreement about typography. What we've learned two years into building Loophaus together — and what nobody tells you about creative partnerships that are also partnerships.</div>
+      <div class="bc-ft"><span>April 2026 · 4 min read</span><span>Loophaus · Agency Life</span></div>
+    </div>
+
+    <div class="bc gold-t" data-bcat="agency">
+      <div class="bc-tag">Agency & Strategy</div>
+      <div class="bc-t">Search Intent Isn't a Keyword Problem</div>
+      <div class="bc-p">Most SEO content fails not because the keyword research was wrong, but because the writer never asked what this person is actually trying to do. On thinking past the query.</div>
+      <div class="bc-ft"><span>March 2026 · 3 min read</span><span>SEO · Strategy</span></div>
+    </div>
+
+  </div>
+
+  <div class="newsletter">
+    <div>
+      <div class="nl-h">Words worth<br><em>opening.</em></div>
+      <p class="b" style="margin-top:1rem; max-width:280px;">Occasional essays on literature, writing, and building things that matter. No filler. No frequency guilt.</p>
+    </div>
+    <div>
+      <p style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;">Subscribe</p>
+      <div class="nl-form">
+        <input class="nl-in" type="email" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe</button>
+      </div>
+      <p style="font-size:0.65rem;color:var(--muted2);margin-top:0.55rem;">No spam. Unsubscribe any time.</p>
+    </div>
+  </div>
+
+  <footer style="margin-top:4rem;"><span class="fc">© 2026 Ayesha Irfan</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="mailto:ayeshairfan.work@gmail.com">Email</a></div></footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="page-contact" class="page pt">
+  <div class="ct-hero">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <div class="ct-big">Let's make<br>something<br><em>worth making.</em></div>
+      <p class="b" style="margin-top:2rem; max-width:320px;">Available for writing commissions, literary criticism, content strategy, SEO, and editorial partnerships. Global clients welcome.</p>
+      <div class="avail" style="margin-top:2rem;"><div class="av-dot"></div>Available for new projects</div>
+    </div>
+    <div>
+      <div class="ct-item"><div class="ci-l">Email</div><div class="ci-v"><a href="mailto:ayeshairfan.work@gmail.com">ayeshairfan.work@gmail.com</a></div></div>
+      <div class="ct-item"><div class="ci-l">Phone</div><div class="ci-v"><a href="tel:+8801343950652">+880 1343 950652</a></div></div>
+      <div class="ct-item"><div class="ci-l">LinkedIn</div><div class="ci-v"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">linkedin.com/in/iffath-irfan</a></div></div>
+      <div class="ct-item"><div class="ci-l">Agency</div><div class="ci-v"><a href="https://loophaus.tech" target="_blank">loophaus.tech</a></div></div>
+      <div class="ct-item"><div class="ci-l">Location</div><div class="ci-v">Dhaka, Bangladesh<br><span style="color:var(--muted);font-size:0.78rem;">Working globally</span></div></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="eyebrow">Send a message</div>
+    <div style="max-width:660px;">
+      <div class="fg">
+        <div class="ff"><label class="fl">Name</label><input class="fi" type="text" placeholder="Your name"></div>
+        <div class="ff"><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com"></div>
+        <div class="ff"><label class="fl">Subject</label><input class="fi" type="text" placeholder="What's this about?"></div>
+        <div class="ff"><label class="fl">Budget (optional)</label><input class="fi" type="text" placeholder="Approx. budget"></div>
+        <div class="ff ff-full"><label class="fl">Message</label><textarea class="ft" placeholder="Tell me about the project..."></textarea></div>
+      </div>
+      <button class="fsend">Send message <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1v7"/></svg></button>
+    </div>
+  </section>
+
+  <footer style="margin-top:2rem;"><span class="fc">© 2026 Ayesha Irfan — Dhaka, Bangladesh</span><div class="fl-row"><a href="https://www.linkedin.com/in/iffath-irfan" target="_blank">LinkedIn</a><a href="https://loophaus.tech" target="_blank">Loophaus</a></div></footer>
+</div>
+
+<script>
+const pages=['home','about','work','writing','blog','contact'];
+function go(id){
+  pages.forEach(p=>{document.getElementById('page-'+p).classList.remove('active');});
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach((b,i)=>b.classList.toggle('active',pages[i]===id));
+  window.scrollTo(0,0);
+}
+function fw(cat,btn){
+  document.querySelectorAll('.wf-bar .fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pi-row').forEach(r=>{r.style.display=(cat==='all'||r.dataset.cat===cat)?'grid':'none';});
+  const ds=document.getElementById('demo-sec'),dg=document.getElementById('demo-g');
+  const show=cat==='all'||cat==='demo';
+  ds.style.display=show?'block':'none'; dg.style.display=show?'grid':'none';
+}
+function fb2(cat,btn){
+  document.querySelectorAll('.blog-filter .fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#blog-g .bc').forEach(c=>{c.style.display=(cat==='all'||c.dataset.bcat===cat)?'block':'none';});
+}
+</script>
+</body>
+</html>
